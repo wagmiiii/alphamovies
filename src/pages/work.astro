@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', 'Commercial', 'Cultural Festivals', 'Weddings', 'Documentaries'];
+---
+<BaseLayout title="Work" description="Categorized showreel and portfolio for Alpha Movies: commercials, cultural festivals, weddings and documentaries.">
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">Portfolio</span>
+        <h1>The <span class="gold">work.</span></h1>
+        <p>Films for brands, festivals, couples and documentary teams. Pick a category, hover to preview and click to play with sound.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2rem, 4vw, 3rem)">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter work by category">
+          {categories.map((cat, i) => (
+            <button class:list={['filter', { 'is-active': i === 0 }]} type="button" data-filter={cat}>{cat}</button>
+          ))}
+        </div>
+        {categories.slice(1).map((cat) => (
+          <p class="mono" style="margin: -0.5rem 0 2.5rem; display: none" data-count={cat}></p>
+        ))}
+        <div class="work-masonry">
+          {all.map((item) => <WorkCard {...item.data} />)}
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Lightbox />
+  <Footer />
+</BaseLayout>

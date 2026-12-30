@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../content/site.json';
+const tiers: { name: string; price: string; detail: string }[] = site.priceTiers;
+---
+<BaseLayout title="Book a shoot" description="Send a booking brief to Alpha Movies on WhatsApp. Date first, then venue, scope and deliverables.">
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">Bookings</span>
+        <h1>Book a <span class="gold">shoot.</span></h1>
+        <p>Fill the brief below. It opens WhatsApp with your details already formatted, so we can reply with a quote fast.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2rem, 4vw, 3.5rem)">
+      <div class="wrap book-grid">
+        <form class="form" id="booking-form" novalidate>
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone or WhatsApp *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+234..." />
+          </div>
+          <div class="field">
+            <label for="date">Event or shoot date *</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="type">Type of shoot *</label>
+            <select id="type" name="type" required>
+              <option value="">Choose one</option>
+              <option>Wedding</option>
+              <option>Event or festival</option>
+              <option>Brand ad or commercial</option>
+              <option>Documentary or interview</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="venue">Venue</label>
+            <input id="venue" name="venue" type="text" placeholder="Venue or location name" />
+          </div>
+          <div class="field">
+            <label for="city">City and state *</label>
+            <input id="city" name="city" type="text" required placeholder="For example: Kano, Kano State" />
+          </div>
+          <div class="field">
+            <label for="duration">Duration or hours</label>
+            <input id="duration" name="duration" type="text" placeholder="For example: 6 hours, 2 days" />
+          </div>
+          <div class="field">
+            <label for="budget">Budget range (optional)</label>
+            <input id="budget" name="budget" type="text" placeholder="TBD is fine" />
+          </div>
+          <div class="field full">
+            <label for="deliverables">Deliverables</label>
+            <textarea id="deliverables" name="deliverables" placeholder="For example: 3-minute highlight reel, 1 full ceremony edit, 5 vertical clips"></textarea>
+          </div>
+          <div class="field full">
+            <label for="reference">Link to a past video you like</label>
+            <input id="reference" name="reference" type="url" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label for="notes">Anything else</label>
+            <textarea id="notes" name="notes" placeholder="Team size, mood, must-have shots, deadline"></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn" type="submit">Send brief on WhatsApp <span class="arrow">&rarr;</span></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <noscript>
+              <p class="mono">JavaScript is off. Message us directly on <a href={`https://wa.me/${site.whatsapp}`} style="color:var(--gold)">WhatsApp {site.phoneDisplay}</a>.</p>
+            </noscript>
+          </div>
+        </form>
+
+        <aside class="book-side reveal">
+          <span class="mono">Packages from</span>
+          <div class="price-big">{site.startingPrice}</div>
+          <p style="color:var(--muted);margin-top:0.6rem;font-size:0.92rem">{site.priceNote}</p>
+          <ul>
+            {tiers.map((t) => <li><strong style="color:var(--ink)">{t.name}</strong>: {t.price}. {t.detail}</li>)}
+          </ul>
+          <hr class="rule" style="margin-block:1.25rem" />
+          <span class="mono">What happens next</span>
+          <ul>
+            <li>Your brief opens in WhatsApp, ready to send.</li>
+            <li>We reply with scope and a quote.</li>
+            <li>The date is locked once you confirm.</li>
+          </ul>
+          <div class="brief-preview" id="brief-preview" aria-hidden="true">Your brief preview will show here.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <script is:inline define:vars={{ waNumber: site.whatsapp }}>
+    const form = document.getElementById('booking-form');
+    const status = document.getElementById('form-status');
+    const preview = document.getElementById('brief-preview');
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el && el.value ? el.value.trim() : '';
+    }
+
+    function prettyDate(raw) {
+      if (!raw) return '';
+      const parts = raw.split('-');
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return raw;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function buildBrief() {
+      const lines = [
+        '*New booking brief: Alpha Movies*',
+        '',
+        'Name: ' + val('name'),
+        'Phone: ' + val('phone'),
+        'Date: ' + prettyDate(val('date')),
+        'Type: ' + val('type'),
+        'Venue: ' + (val('venue') || 'Not stated'),
+        'City: ' + val('city'),
+        'Duration: ' + (val('duration') || 'Not stated'),
+        'Budget: ' + (val('budget') || 'TBD'),
+        'Deliverables: ' + (val('deliverables') || 'Not stated'),
+        'Reference video: ' + (val('reference') || 'None'),
+        'Notes: ' + (val('notes') || 'None'),
+        '',
+        'Sent from the Alpha Movies website.'
+      ];
+      return lines.join('\n');
+    }
+
+    form.addEventListener('input', function () {
+      preview.textContent = buildBrief();
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        status.textContent = 'Please fill the required fields marked with *.';
+        return;
+      }
+      const text = buildBrief();
+      preview.textContent = text;
+      const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
+      status.textContent = 'Opening WhatsApp with your brief...';
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</BaseLayout>

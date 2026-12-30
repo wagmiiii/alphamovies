@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import credentials from '../content/credentials.json';
+import site from '../content/site.json';
+---
+<BaseLayout title="About" description="About Alpha Movies Ltd. Registration details, founder, equipment, brand collaborations and press.">
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">About and credentials</span>
+        <h1>Proof, not <span class="gold">promises.</span></h1>
+        <p>Who we are, what we shoot with and the brands we have worked with. Only details we can verify go on this page.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <div class="media-frame portrait-frame reveal-clip" data-parallax="0.06">
+            <img src="/images/founder.jpg" alt={`${credentials.founderName}, founder of Alpha Movies`} loading="lazy" />
+          </div>
+          <div class="reveal">
+            <span class="mono kicker">Founder</span>
+            <h2>{credentials.founderName}</h2>
+            <p class="mono" style="margin-top:0.75rem">{credentials.founderTitle}</p>
+            <p style="margin-top:1.5rem;color:var(--muted)">
+              Emmanuel Feranmi Odeyale, known as Boy Concept, leads Alpha Movies Ltd. The company was formerly
+              called Tue Tue Concept. The work covers festivals, documentaries, weddings, event reels and brand ads
+              across {site.baseLocation}.
+            </p>
+            <p style="color:var(--muted)">
+              The studio is known for high-energy edits, cinematic drone work and cultural documentation.
+            </p>
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem">
+              <a class="btn" href="/book">Book a shoot <span class="arrow">&rarr;</span></a>
+              <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
+              <a class="btn btn--ghost" href="https://boy-concept.vercel.app/" target="_blank" rel="noopener">Boy Concept portfolio <span class="arrow">&#8599;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Credentials</span>
+            <h2>The <span class="gold">record.</span></h2>
+          </div>
+          <p>{credentials.credentialsNote}</p>
+        </div>
+
+        <div class="cred-grid reveal">
+          <span class="mono">Company</span>
+          <dl>
+            <dt>Legal name</dt><dd>{credentials.legalName}</dd>
+            <dt>RC number</dt><dd>{credentials.rcNumber}</dd>
+            <dt>Founder</dt><dd>{credentials.founderName}</dd>
+            <dt>Base</dt><dd>{credentials.baseLocation}</dd>
+            <dt>Channels</dt>
+            <dd>
+              <a href={site.instagram} target="_blank" rel="noopener" style="color:var(--gold)">Instagram {site.instagramHandle}</a>
+              &nbsp;&middot;&nbsp;
+              <a href={site.youtube} target="_blank" rel="noopener" style="color:var(--gold)">YouTube {site.youtubeHandle}</a>
+            </dd>
+          </dl>
+        </div>
+
+        <div class="cred-grid reveal">
+          <span class="mono">Equipment</span>
+          <div>
+            <ul class="tag-list">
+              {credentials.equipment.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="mono" style="margin-top:1rem">{credentials.equipmentNote}</p>
+          </div>
+        </div>
+
+        <div class="cred-grid reveal">
+          <span class="mono">Clients</span>
+          <div>
+            <div class="logo-wall" data-stagger>
+              {credentials.clients.map((c) => (
+                <div class="logo-cell">
+                  <img src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="cred-grid reveal">
+          <span class="mono">Brand collaborations</span>
+          <ul class="tag-list">
+            {credentials.brands.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+
+        <div class="cred-grid reveal">
+          <span class="mono">Press</span>
+          <ul class="tag-list">
+            {credentials.press.map((p) => <li class="tbd">{p}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band section" style="padding-block: clamp(3rem, 6vw, 5rem)">
+      <div class="wrap">
+        <div>
+          <span class="mono kicker">Ready to check us on set?</span>
+          <h2>Book a <span class="gold">date.</span></h2>
+        </div>
+        <a class="btn" href="/book">Start a booking <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

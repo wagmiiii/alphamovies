@@ -1,0 +1,22 @@
+{
+  "brandName": "Alpha Movies",
+  "legalName": "Alpha Movies Ltd",
+  "tagline": "Video production across Nigeria.",
+  "heroLine": "Stories in motion.",
+  "heroText": "Festival coverage, documentaries, weddings and brand films. Built with cinematic drone work and high-energy edits.",
+  "baseLocation": "Nigeria",
+  "whatsapp": "2347018109718",
+  "phoneDisplay": "+234 701 810 9718",
+  "email": "hello@alphamovies.ng",
+  "instagram": "https://www.instagram.com/alpha.movies_/",
+  "instagramHandle": "@alpha.movies_",
+  "youtube": "https://www.youtube.com/@Boy-concept",
+  "youtubeHandle": "@Boy-concept",
+  "startingPrice": "TBD",
+  "priceNote": "Package prices are tagged TBD until the price list is confirmed.",
+  "priceTiers": [
+    { "name": "Event and wedding coverage", "price": "TBD", "detail": "Full-day and highlight reels." },
+    { "name": "Brand ads and commercials", "price": "TBD", "detail": "Concept, shoot and edit." },
+    { "name": "Festival and documentary", "price": "TBD", "detail": "Multi-day coverage and long-form edits." }
+  ]
+}

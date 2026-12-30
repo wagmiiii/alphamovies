@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+*.log
+check.mjs
+# Source media is not deployed. Web clips live in public/media and public/images.
+showreel/
+bts/
+raw_footage/
+Alpha_Movies_Proposal.pptx
+Alpha_Movies_Proposal.pptx.pdf
+boy_concept_headshot.png
+alpha_movies_logo.png
+
+ojude oba.mp4

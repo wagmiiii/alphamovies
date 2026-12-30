@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getCollection } from 'astro:content';
+import site from '../content/site.json';
+import credentials from '../content/credentials.json';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((w) => w.data.featured);
+const brands = credentials.brands;
+const clients = credentials.clients;
+const marqueeItems = [
+  ...clients.map((c) => ({ name: c.name, logo: c.logo })),
+  ...credentials.brands.map((b) => ({ name: b, logo: '' })),
+];
+const marqueeLoop = [...marqueeItems, ...marqueeItems];
+const services = [
+  { num: '01', title: 'Event and wedding films', text: 'Full-day coverage, highlight reels and cinematic edits. Date first, then venue and scope.', price: 'TBD' },
+  { num: '02', title: 'Brand ads and commercials', text: 'Concept, shoot and edit for product drops, campaigns and founder stories.', price: 'TBD' },
+  { num: '03', title: 'Festival and documentary', text: 'Multi-day festival coverage, talks, profiles and long-form edits.', price: 'TBD' },
+  { num: '04', title: 'Aerial and drone', text: 'Cinematic drone work for cities, venues and events.', price: 'TBD' },
+];
+---
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg">
+        <video src="/media/site/hero-loop.mp4" poster="/media/work/wema-bank-commissioning.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <div class="frame-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <h1 class="hero-line">
+          Stories<span class="gold">.</span><br />
+          In <span class="glitch" data-text="motion">motion</span><span class="gold">.</span>
+        </h1>
+        <div class="hero-cta">
+          <a class="btn" href="/book">Book a shoot <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Selected clients">
+      <div class="marquee-track">
+        {marqueeLoop.map((item) =>
+          item.logo
+            ? <img class="marquee-logo" src={item.logo} alt={item.name} loading="lazy" />
+            : <span>{item.name}</span>
+        )}
+      </div>
+    </div>
+
+    <section class="section" id="work" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Selected work</span>
+            <h2>Frames that <span class="gold">land.</span></h2>
+          </div>
+          <div>
+            <p>Hover to preview. Click to play. Full showcase is sorted by category.</p>
+            <a class="btn btn--ghost" href="/work" style="margin-top:1rem">See all work <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="work-masonry">
+          {featured.map((item) => <WorkCard {...item.data} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">What we make</span>
+            <h2>Services</h2>
+          </div>
+          <p>{site.priceNote} Package prices start from <strong class="gold">{site.startingPrice}</strong> for now.</p>
+        </div>
+        <div class="reveal" data-stagger>
+          {services.map((s) => (
+            <div class="service-row">
+              <span class="num">{s.num}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <div class="price"><span class="mono">From</span><strong>{s.price}</strong></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section" data-push>
+      <div class="wrap split">
+        <div class="media-frame reveal-clip" data-parallax="0.05">
+          <img src="/images/bts-crew.jpg" alt="Alpha Movies crew on set with a camera rig" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="mono kicker">The studio</span>
+          <h2>Built on set.<br />Not in a <span class="gold">bio.</span></h2>
+          <p style="margin-top:1.25rem;color:var(--muted)">
+            Alpha Movies Ltd is a registered video production company led by {credentials.founderName}.
+            We work across {site.baseLocation} for brands, festivals, couples and documentary teams.
+          </p>
+          <p style="color:var(--muted)">
+            Fast edits, cinematic drone work and cultural documentation. Every claim on this site is one we can verify.
+          </p>
+          <div class="stat-list">
+            <div><strong>RC {credentials.rcNumber}</strong><span>Registered in Nigeria</span></div>
+            <div><strong>{all.length}+</strong><span>Films in the showcase</span></div>
+            <div><strong>4</strong><span>Service categories</span></div>
+          </div>
+          <a class="btn btn--ghost" href="/about" style="margin-top:1.75rem">About and credentials <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" style="padding-top: 0" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Clients</span>
+            <h2>Brands we have <span class="gold">filmed.</span></h2>
+          </div>
+          <p>Selected brands and events we have worked with across Nigeria.</p>
+        </div>
+        <div class="logo-wall reveal" data-stagger>
+          {clients.map((c) => (
+            <div class="logo-cell">
+              <img src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">How booking works</span>
+            <h2>From brief to <span class="gold">film.</span></h2>
+          </div>
+        </div>
+        <div class="steps reveal">
+          <span class="steps-bar" aria-hidden="true"></span>
+          <div class="step">
+            <span class="mono">Step 01</span>
+            <h3>Send the brief</h3>
+            <p>Pick a date, add your venue, city and deliverables. The form sends a clean brief to WhatsApp.</p>
+          </div>
+          <div class="step">
+            <span class="mono">Step 02</span>
+            <h3>Get a quote</h3>
+            <p>We reply on WhatsApp with a scope and a price. No back-and-forth DMs.</p>
+          </div>
+          <div class="step">
+            <span class="mono">Step 03</span>
+            <h3>Shoot and deliver</h3>
+            <p>Confirm the date. We handle the shoot, edit and delivery in one plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band section" data-push style="padding-block: clamp(3rem, 6vw, 5rem)">
+      <div class="wrap">
+        <div>
+          <span class="mono kicker">Have a date in mind?</span>
+          <h2>Let&rsquo;s shoot it<span class="gold">.</span></h2>
+        </div>
+        <a class="btn" href="/book">Start a booking <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <Lightbox />
+
+  <script is:inline>
+    // Glitch swap for the hero headline word
+    const glitchWord = document.querySelector('.glitch');
+    if (glitchWord && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const words = ['motion', 'action', 'focus'];
+      let index = 0;
+      setInterval(() => {
+        index = (index + 1) % words.length;
+        const next = words[index];
+        glitchWord.classList.remove('is-glitching');
+        void glitchWord.offsetWidth;
+        glitchWord.classList.add('is-glitching');
+        setTimeout(() => {
+          glitchWord.textContent = next;
+          glitchWord.dataset.text = next;
+        }, 200);
+      }, 4200);
+    }
+  </script>
+  <Footer />
+</BaseLayout>

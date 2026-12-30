@@ -1,0 +1,105 @@
+# Decap CMS configuration for Alpha Movies.
+# Local editing: run "npm run cms" in one terminal and "npm run dev" in another,
+# then open http://localhost:4321/admin
+# Live editing on Vercel: push this project to GitHub, then fill in repo below.
+# See README.md for the GitHub OAuth step.
+
+local_backend: true
+
+backend:
+  name: github
+  repo: wagmiiii/alphamovies
+  branch: main
+
+site_url: https://alphamovies.vercel.app
+display_url: https://alphamovies.vercel.app
+
+media_folder: public/media/uploads
+public_folder: /media/uploads
+
+collections:
+  - name: work
+    label: Portfolio
+    label_singular: Work item
+    folder: src/content/work
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{category}})"
+    sortable_fields: [order, title, category]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: client, label: Client, widget: string, required: false }
+      - name: category
+        label: Category
+        widget: select
+        options: [Commercial, Cultural Festivals, Weddings, Documentaries]
+      - { name: year, label: Year, widget: string, required: false }
+      - { name: order, label: Order in grid (low number first), widget: number, default: 99, value_type: int }
+      - { name: featured, label: Show on home page, widget: boolean, default: false }
+      - { name: vertical, label: Vertical video (9:16), widget: boolean, default: false }
+      - name: poster
+        label: Poster image
+        widget: image
+        hint: "Still frame shown in the grid. Path like /media/work/my-clip.jpg"
+      - name: video
+        label: Video file path
+        widget: string
+        hint: "Use a compressed MP4 under 10MB. Put it in public/media/work/ and type /media/work/my-clip.mp4"
+      - { name: description, label: Short description, widget: text, required: false }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Contact and pricing
+        file: src/content/site.json
+        fields:
+          - { name: brandName, label: Brand name, widget: string }
+          - { name: legalName, label: Legal name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: heroLine, label: Hero headline, widget: string }
+          - { name: heroText, label: Hero text, widget: text }
+          - { name: baseLocation, label: Base location, widget: string }
+          - { name: whatsapp, label: WhatsApp number (digits only, with country code), widget: string }
+          - { name: phoneDisplay, label: Phone display text, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: instagram, label: Instagram URL, widget: string }
+          - { name: instagramHandle, label: Instagram handle, widget: string }
+          - { name: youtube, label: YouTube URL, widget: string }
+          - { name: youtubeHandle, label: YouTube handle, widget: string }
+          - { name: startingPrice, label: Packages starting price, widget: string, hint: "Use TBD until the price list is confirmed." }
+          - { name: priceNote, label: Price note, widget: text }
+          - name: priceTiers
+            label: Package rows
+            widget: list
+            summary: "{{fields.name}} - {{fields.price}}"
+            fields:
+              - { name: name, label: Package name, widget: string }
+              - { name: price, label: Price, widget: string }
+              - { name: detail, label: Short detail, widget: string }
+
+      - name: credentials
+        label: Credentials page
+        file: src/content/credentials.json
+        fields:
+          - { name: legalName, label: Legal name, widget: string }
+          - { name: rcNumber, label: RC number, widget: string }
+          - { name: founderName, label: Founder name, widget: string }
+          - { name: founderTitle, label: Founder title, widget: string }
+          - { name: baseLocation, label: Base location, widget: string }
+          - { name: equipment, label: Equipment list, widget: list, field: { name: item, label: Item, widget: string } }
+          - { name: equipmentNote, label: Equipment note, widget: string }
+          - name: clients
+            label: Client logos
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Client name, widget: string }
+              - { name: logo, label: Logo image (light or white PNG), widget: image }
+          - { name: brands, label: Brand collaborations, widget: list, field: { name: brand, label: Brand, widget: string } }
+          - { name: press, label: Press mentions, widget: list, field: { name: mention, label: Mention, widget: string } }
+          - { name: credentialsNote, label: Credentials note, widget: string }

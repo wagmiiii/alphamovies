@@ -1,0 +1,12 @@
+{
+  "title": "Mc Anthony: TEDx",
+  "client": "Mc Anthony",
+  "category": "Documentaries",
+  "year": "2025",
+  "vertical": true,
+  "featured": false,
+  "order": 15,
+  "video": "/media/work/mc-anthony-tedx.mp4",
+  "poster": "/media/work/mc-anthony-tedx.jpg",
+  "description": "A full TEDx talk captured in vertical with clear audio."
+}

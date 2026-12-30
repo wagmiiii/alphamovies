@@ -1,0 +1,30 @@
+---
+import site from '../content/site.json';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <img src="/images/logo-wordmark.png" alt={site.brandName} width="176" height="34" />
+        <p>{site.tagline} {site.legalName}. Base in {site.baseLocation}.</p>
+      </div>
+      <div class="footer-links">
+        <span class="mono">Explore</span>
+        <a href="/work">Work</a>
+        <a href="/about">About and credentials</a>
+        <a href="/book">Book a shoot</a>
+      </div>
+      <div class="footer-links">
+        <span class="mono">Contact</span>
+        <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
+        <a href={site.youtube} target="_blank" rel="noopener">YouTube {site.youtubeHandle}</a>
+        <a href="https://boy-concept.vercel.app/" target="_blank" rel="noopener">Boy Concept portfolio &#8599;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="mono">&copy; {new Date().getFullYear()} {site.legalName}. RC {9388573}.</span>
+      <span class="mono">Made in Nigeria</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,12 @@
+{
+  "title": "Community: The Bucket List",
+  "client": "Community",
+  "category": "Documentaries",
+  "year": "2025",
+  "vertical": false,
+  "featured": true,
+  "order": 14,
+  "video": "/media/work/community-bucket-list.mp4",
+  "poster": "/media/work/community-bucket-list.jpg",
+  "description": "A people-led documentary about plans, memory and place."
+}

@@ -1,0 +1,24 @@
+---
+import site from '../content/site.json';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/book', label: 'Book' },
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${site.brandName} home`}>
+      <img src="/images/logo-wordmark.png" alt={site.brandName} width="154" height="30" />
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href || (l.href !== '/' && path.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <a class="btn header-cta" href="/book">Book a shoot <span class="arrow">&rarr;</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  </div>
+</header>

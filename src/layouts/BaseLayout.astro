@@ -1,0 +1,456 @@
+---
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/800.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import site from '../content/site.json';
+
+interface Props { title?: string; description?: string; }
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.brandName}` : `${site.brandName} | Video production in Nigeria`;
+const desc = description ?? site.heroText;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#0a0907" />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-loading');
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="preloader" aria-hidden="true">
+      <img class="preloader-logo" src="/images/logo-wordmark.png" alt="" width="1024" height="210" />
+      <p class="preloader-quote mono">Incoming transmission from Boy Concept<span class="gold">...</span></p>
+      <div class="preloader-bar"><span class="preloader-fill"></span></div>
+    </div>
+    <nav class="scroll-rail" aria-label="Page sections"></nav>
+    <slot />
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root = document.documentElement;
+
+      // Preloader: logo and quote, bar fills, then the logo flies to the header brand
+      const preloader = document.querySelector<HTMLElement>('.preloader');
+      const loaderLogo = document.querySelector<HTMLElement>('.preloader-logo');
+      const loaderFill = document.querySelector<HTMLElement>('.preloader-fill');
+      const headerBrand = document.querySelector<HTMLElement>('.site-header .brand img');
+      let pageLoaded = document.readyState === 'complete';
+      if (!pageLoaded) window.addEventListener('load', () => { pageLoaded = true; }, { once: true });
+
+      const endLoader = () => {
+        if (!root.classList.contains('is-loading')) return;
+        const reveal = () => {
+          root.classList.remove('is-loading');
+          root.classList.add('is-loaded');
+          preloader?.classList.add('is-done');
+          window.setTimeout(() => preloader?.classList.add('is-hidden'), 600);
+        };
+        if (reduce || !preloader || !loaderLogo || !headerBrand) { reveal(); return; }
+        const from = loaderLogo.getBoundingClientRect();
+        const to = headerBrand.getBoundingClientRect();
+        if (from.width === 0 || to.width === 0) { reveal(); return; }
+        const scale = to.width / from.width;
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        preloader.classList.add('is-transitioning');
+        loaderLogo.style.transition = 'transform 0.9s cubic-bezier(0.76, 0, 0.24, 1)';
+        void loaderLogo.offsetWidth;
+        loaderLogo.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        window.setTimeout(reveal, 880);
+      };
+
+      if (reduce) {
+        root.classList.remove('is-loading');
+        root.classList.add('is-loaded');
+      } else if (root.classList.contains('is-loading')) {
+        const start = performance.now();
+        const MIN = 1050;
+        const MAX = 2600;
+        let done = false;
+        const runLoader = (now: number) => {
+          if (done) return;
+          const elapsed = now - start;
+          const t = Math.min(elapsed / MIN, 1);
+          const ready = pageLoaded || elapsed > MAX;
+          const p = ready ? t : t * 0.88;
+          if (loaderFill) loaderFill.style.transform = `scaleX(${Math.max(p, 0.02).toFixed(3)})`;
+          if (ready && t >= 1) {
+            done = true;
+            endLoader();
+            return;
+          }
+          window.requestAnimationFrame(runLoader);
+        };
+        window.requestAnimationFrame(runLoader);
+      } else {
+        root.classList.add('is-loaded');
+      }
+
+      // Section rail: shared scroll markers for every section
+      const rail = document.querySelector<HTMLElement>('.scroll-rail');
+      let railSections: HTMLElement[] = [];
+      if (rail && !reduce) {
+        railSections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
+        if (railSections.length > 1) {
+          railSections.forEach((sec, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rail-tick';
+            const heading = sec.querySelector('h1, h2');
+            const label = heading?.textContent?.replace(/\s+/g, ' ').trim() || `Section ${i + 1}`;
+            btn.setAttribute('aria-label', `Go to ${label}`);
+            btn.title = label;
+            btn.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            rail.appendChild(btn);
+          });
+        } else {
+          rail.remove();
+        }
+      }
+
+      // Header state + mobile menu
+      const header = document.querySelector('.site-header');
+      const onHeaderScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+      onHeaderScroll();
+      const menuBtn = document.querySelector('.menu-btn');
+      const nav = document.querySelector('.nav');
+      menuBtn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(!!open));
+      });
+
+      // Stagger delays for groups
+      document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+        Array.from(group.children).forEach((child, i) => {
+          (child as HTMLElement).style.setProperty('--stagger', `${Math.min(i * 70, 560)}ms`);
+        });
+      });
+
+      // Reveal on scroll for sections, rules, clip reveals, groups and items
+      const revealSelector = '.reveal, .reveal-clip, .rule, [data-stagger], main > section:not(.hero)';
+      const items = document.querySelectorAll<HTMLElement>(revealSelector);
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => {
+          el.classList.add('is-in');
+          el.classList.add('is-edge');
+        });
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target as HTMLElement;
+              el.classList.add('is-in');
+              if (el.tagName === 'SECTION') el.classList.add('is-edge');
+              io.unobserve(el);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        items.forEach((el) => io.observe(el));
+        // Section edge lines start drawing as soon as the top enters
+        const edgeIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              (entry.target as HTMLElement).classList.add('is-edge');
+              edgeIo.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+        document.querySelectorAll<HTMLElement>('main > section:not(.hero)').forEach((el) => edgeIo.observe(el));
+      }
+
+      // Scroll progress bar, hero parallax, process line and section edges
+      const progressEl = document.querySelector<HTMLElement>('.scroll-progress');
+      const hero = document.querySelector<HTMLElement>('.hero');
+      const heroVideo = document.querySelector<HTMLVideoElement>('.hero-bg video');
+      const heroContent = document.querySelector<HTMLElement>('.hero .wrap');
+      const steps = document.querySelector<HTMLElement>('.steps');
+      const stepsBar = document.querySelector<HTMLElement>('.steps-bar');
+      const pushSections = Array.from(document.querySelectorAll<HTMLElement>('[data-push]'));
+      const pushOffsets = new WeakMap<HTMLElement, number>();
+      const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+      const parallaxLast = new WeakMap<HTMLElement, number>();
+      let ticking = false;
+
+      const onFrame = () => {
+        ticking = false;
+        const vh = window.innerHeight;
+        const scrollY = window.scrollY;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - vh;
+
+        if (progressEl) {
+          const p = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+          progressEl.style.transform = `scaleX(${p})`;
+        }
+
+        if (!reduce && hero && scrollY < vh * 1.2) {
+          const p = Math.min(scrollY / vh, 1);
+          if (heroVideo) {
+            heroVideo.style.transform = `translate3d(0, ${p * 60}px, 0) scale(${1 + p * 0.08})`;
+          }
+          if (heroContent) {
+            heroContent.style.transform = `translate3d(0, ${p * -40}px, 0)`;
+            heroContent.style.opacity = String(1 - p * 0.85);
+          }
+        }
+
+        if (steps && stepsBar) {
+          const rect = steps.getBoundingClientRect();
+          const total = rect.height + vh * 0.35;
+          const passed = vh * 0.88 - rect.top;
+          const p = Math.min(Math.max(passed / total, 0), 1);
+          stepsBar.style.transform = `scaleX(${p})`;
+        }
+
+        if (!reduce) {
+          // Push-back: sections sink, shrink and dim as they leave the screen.
+          pushSections.forEach((sec) => {
+            const prevTy = pushOffsets.get(sec) ?? 0;
+            const r = sec.getBoundingClientRect();
+            const top = r.top - prevTy;
+            const bottom = r.bottom - prevTy;
+            const h = Math.max(sec.offsetHeight, 1);
+            const exit = Math.min(Math.max((vh - bottom) / Math.min(h, vh), 0), 1);
+            const enter = Math.min(Math.max(top / vh, 0), 1);
+            const scale = 1 + enter * 0.045 - exit * 0.075;
+            const ty = enter * 34 - exit * 46;
+            pushOffsets.set(sec, ty);
+            sec.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+            sec.style.opacity = (1 - exit * 0.55).toFixed(3);
+          });
+
+          // Parallax on frames and images inside sections.
+          parallaxEls.forEach((el) => {
+            const prevTy = parallaxLast.get(el) ?? 0;
+            const r = el.getBoundingClientRect();
+            const top = r.top - prevTy;
+            const center = top + r.height / 2 - vh / 2;
+            const speed = Number(el.dataset.parallax) || 0.08;
+            const ty = (-center * speed);
+            parallaxLast.set(el, ty);
+            el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0)`;
+          });
+
+          // Shared section rail: mark the section closest to the middle of the screen.
+          if (railSections.length) {
+            let active = 0;
+            railSections.forEach((sec, i) => {
+              if (sec.getBoundingClientRect().top <= vh * 0.45) active = i;
+            });
+            Array.from(rail!.children).forEach((tick, i) => tick.classList.toggle('is-active', i === active));
+          }
+        }
+      };
+
+      const requestFrame = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onFrame);
+        }
+      };
+      window.addEventListener('scroll', () => {
+        onHeaderScroll();
+        requestFrame();
+      }, { passive: true });
+      window.addEventListener('resize', requestFrame);
+      requestFrame();
+
+      // Work card previews: hover to play on desktop, autoplay in view on mobile
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.work-card')).filter((c) => c.querySelector('video'));
+      const isTouchView = () => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches;
+      let activeMobileCard: HTMLElement | null = null;
+      let lightboxOpen = false;
+
+      const pauseOtherPreviews = (except: HTMLElement | null) => {
+        cards.forEach((c) => {
+          if (c === except) return;
+          c.querySelector('video')?.pause();
+        });
+      };
+
+      const pauseAllPreviews = () => {
+        activeMobileCard = null;
+        pauseOtherPreviews(null);
+      };
+
+      const playInViewPreviews = () => {
+        if (!isTouchView() || reduce || lightboxOpen) return;
+        cards.forEach((card) => {
+          if (card.classList.contains('is-hidden')) return;
+          const rect = card.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+          const ratio = rect.height > 0 ? visible / Math.min(rect.height, vh) : 0;
+          const video = card.querySelector('video') as HTMLVideoElement | null;
+          if (!video) return;
+          if (ratio >= 0.6 && !activeMobileCard) {
+            activeMobileCard = card;
+            pauseOtherPreviews(card);
+            video.muted = true;
+            video.loop = true;
+            video.play().catch(() => {});
+          } else if (ratio === 0 && activeMobileCard === card) {
+            video.pause();
+            activeMobileCard = null;
+          }
+        });
+      };
+
+      if (isTouchView()) {
+        // Mobile: play the card that scrolls into view. Pause all others and stop when it leaves.
+        if ('IntersectionObserver' in window && !reduce) {
+          const videoIo = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const card = entry.target as HTMLElement;
+              const video = card.querySelector('video') as HTMLVideoElement | null;
+              if (!video || lightboxOpen) return;
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && isTouchView()) {
+                if (activeMobileCard !== card) {
+                  pauseOtherPreviews(card);
+                  activeMobileCard = card;
+                  video.muted = true;
+                  video.loop = true;
+                  video.currentTime = 0;
+                  video.play().catch(() => {});
+                }
+              } else if (activeMobileCard === card && (!entry.isIntersecting || entry.intersectionRatio < 0.6)) {
+                video.pause();
+                activeMobileCard = null;
+              }
+            });
+          }, { threshold: [0, 0.2, 0.6, 0.9] });
+          cards.forEach((card) => videoIo.observe(card));
+        }
+      } else {
+        // Desktop: silent loop on hover or keyboard focus.
+        cards.forEach((card) => {
+          const video = card.querySelector('video');
+          if (!video) return;
+          const play = () => {
+            if (reduce) return;
+            video.currentTime = 0;
+            (video as HTMLVideoElement).play().catch(() => {});
+          };
+          const stop = () => {
+            (video as HTMLVideoElement).pause();
+          };
+          card.addEventListener('pointerenter', play);
+          card.addEventListener('pointerleave', stop);
+          card.addEventListener('focus', play);
+          card.addEventListener('blur', stop);
+        });
+      }
+
+      // Re-check autoplay card after resizing between mobile and desktop widths
+      let resizeTimer: number | undefined;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          if (isTouchView()) {
+            activeMobileCard = null;
+            playInViewPreviews();
+          } else {
+            pauseAllPreviews();
+          }
+        }, 180);
+      });
+
+      // Lightbox player
+      const lb = document.querySelector<HTMLElement>('.lightbox');
+      if (lb) {
+        const lbVideo = lb.querySelector('video') as HTMLVideoElement;
+        const lbTitle = lb.querySelector('[data-lb-title]') as HTMLElement;
+        const lbDesc = lb.querySelector('[data-lb-desc]') as HTMLElement;
+        const lbCat = lb.querySelector('[data-lb-cat]') as HTMLElement;
+        let lastFocus: HTMLElement | null = null;
+        const openLb = (card: HTMLElement) => {
+          lastFocus = card;
+          lbVideo.src = card.dataset.video || '';
+          lbVideo.poster = card.dataset.poster || '';
+          if (lbTitle) lbTitle.textContent = card.dataset.title || '';
+          if (lbDesc) lbDesc.textContent = card.dataset.description || '';
+          if (lbCat) lbCat.textContent = card.dataset.client || card.dataset.category || '';
+          lightboxOpen = true;
+          pauseAllPreviews();
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          lbVideo.play().catch(() => {});
+          lb.querySelector<HTMLElement>('.lightbox-close')?.focus();
+        };
+        const closeLb = () => {
+          lb.classList.remove('is-open');
+          lb.setAttribute('aria-hidden', 'true');
+          lightboxOpen = false;
+          lbVideo.pause();
+          lbVideo.removeAttribute('src');
+          lbVideo.load();
+          document.body.style.overflow = '';
+          lastFocus?.focus();
+          if (isTouchView()) {
+            window.setTimeout(playInViewPreviews, 150);
+          }
+        };
+        document.querySelectorAll<HTMLElement>('.work-card').forEach((card) => {
+          card.addEventListener('click', () => openLb(card));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLb(card);
+            }
+          });
+        });
+        lb.querySelector('.lightbox-close')?.addEventListener('click', closeLb);
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
+      }
+
+      // Work category filters
+      const filters = document.querySelectorAll<HTMLButtonElement>('.filter');
+      if (filters.length) {
+        filters.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            filters.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            const cat = btn.dataset.filter;
+            document.querySelectorAll<HTMLElement>('.work-card').forEach((card) => {
+              const show = cat === 'All' || card.dataset.category === cat;
+              card.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+      }
+
+      // Soft page transition between pages
+      if (!reduce) {
+        document.addEventListener('click', (e) => {
+          const link = (e.target as HTMLElement)?.closest?.('a') as HTMLAnchorElement | null;
+          if (!link) return;
+          if (link.target === '_blank' || link.hasAttribute('download')) return;
+          const href = link.getAttribute('href') || '';
+          if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          document.body.classList.add('is-leaving');
+          window.setTimeout(() => { window.location.href = href; }, 220);
+        });
+        window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+      }
+    </script>
+  </body>
+</html>
