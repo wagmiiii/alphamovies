@@ -59,10 +59,34 @@ const ogImage = new URL('/images/og-image.jpg', base);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const root = document.documentElement;
 
-      // Offset headline glitch bursts so they do not fire at the same time.
+      // Headline glitch: burst the effect and, where alternate words exist, swap the word.
       if (!reduce) {
-        document.querySelectorAll<HTMLElement>('.glitch-text').forEach((el) => {
-          el.style.setProperty('--glitch-delay', `${-(Math.random() * 6).toFixed(2)}s`);
+        document.querySelectorAll<HTMLElement>('.glitch-text').forEach((el, index) => {
+          const original = el.dataset.text || el.textContent || '';
+          const alts = (el.dataset.alt || '').split(',').map((w) => w.trim()).filter(Boolean);
+          const words = [original, ...alts];
+          let wordIndex = 0;
+          const burst = (swap: boolean) => {
+            el.classList.remove('is-glitching');
+            void el.offsetWidth;
+            el.classList.add('is-glitching');
+            if (swap && words.length > 1) {
+              window.setTimeout(() => {
+                wordIndex = (wordIndex + 1) % words.length;
+                const next = words[wordIndex];
+                el.textContent = next;
+                el.dataset.text = next;
+              }, 190);
+            }
+            window.setTimeout(() => el.classList.remove('is-glitching'), 640);
+          };
+          if (words.length > 1) {
+            const period = 4600 + (index % 5) * 800;
+            window.setInterval(() => burst(true), period);
+            window.setTimeout(() => burst(false), 900 + index * 380);
+          } else {
+            window.setInterval(() => burst(false), 6500 + (index % 4) * 900);
+          }
         });
       }
 
@@ -206,6 +230,8 @@ const ogImage = new URL('/images/og-image.jpg', base);
       const pushOffsets = new WeakMap<HTMLElement, number>();
       const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
       const parallaxLast = new WeakMap<HTMLElement, number>();
+      const richQuery = window.matchMedia('(min-width: 821px) and (pointer: fine)');
+      const richScroll = () => !reduce && richQuery.matches;
       let ticking = false;
 
       const onFrame = () => {
@@ -220,7 +246,7 @@ const ogImage = new URL('/images/og-image.jpg', base);
           progressEl.style.transform = `scaleX(${p})`;
         }
 
-        if (!reduce && hero && scrollY < vh * 1.2) {
+        if (richScroll() && hero && scrollY < vh * 1.2) {
           const p = Math.min(scrollY / vh, 1);
           if (heroVideo) {
             heroVideo.style.transform = `translate3d(0, ${p * 60}px, 0) scale(${1 + p * 0.08})`;
@@ -239,18 +265,20 @@ const ogImage = new URL('/images/og-image.jpg', base);
           stepsBar.style.transform = `scaleX(${p})`;
         }
 
-        if (!reduce) {
+        if (richScroll()) {
           // Push-back: sections sink, shrink and dim as they leave the screen.
           pushSections.forEach((sec) => {
             const prevTy = pushOffsets.get(sec) ?? 0;
             const r = sec.getBoundingClientRect();
             const top = r.top - prevTy;
             const bottom = r.bottom - prevTy;
+            if (bottom < -vh || top > vh * 1.6) return;
             const h = Math.max(sec.offsetHeight, 1);
             const exit = Math.min(Math.max((vh - bottom) / Math.min(h, vh), 0), 1);
             const enter = Math.min(Math.max(top / vh, 0), 1);
             const scale = 1 + enter * 0.045 - exit * 0.075;
             const ty = enter * 34 - exit * 46;
+            if (Math.abs(ty - prevTy) < 0.05) return;
             pushOffsets.set(sec, ty);
             sec.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
             sec.style.opacity = (1 - exit * 0.55).toFixed(3);
@@ -261,21 +289,24 @@ const ogImage = new URL('/images/og-image.jpg', base);
             const prevTy = parallaxLast.get(el) ?? 0;
             const r = el.getBoundingClientRect();
             const top = r.top - prevTy;
+            const bottom = top + r.height;
+            if (bottom < -120 || top > vh + 120) return;
             const center = top + r.height / 2 - vh / 2;
             const speed = Number(el.dataset.parallax) || 0.08;
             const ty = (-center * speed);
+            if (Math.abs(ty - prevTy) < 0.05) return;
             parallaxLast.set(el, ty);
             el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0)`;
           });
+        }
 
-          // Shared section rail: mark the section closest to the middle of the screen.
-          if (railSections.length) {
-            let active = 0;
-            railSections.forEach((sec, i) => {
-              if (sec.getBoundingClientRect().top <= vh * 0.45) active = i;
-            });
-            Array.from(rail!.children).forEach((tick, i) => tick.classList.toggle('is-active', i === active));
-          }
+        // Shared section rail: mark the section closest to the middle of the screen.
+        if (railSections.length) {
+          let active = 0;
+          railSections.forEach((sec, i) => {
+            if (sec.getBoundingClientRect().top <= vh * 0.45) active = i;
+          });
+          Array.from(rail!.children).forEach((tick, i) => tick.classList.toggle('is-active', i === active));
         }
       };
 
@@ -389,6 +420,12 @@ const ogImage = new URL('/images/og-image.jpg', base);
       window.addEventListener('resize', () => {
         window.clearTimeout(resizeTimer);
         resizeTimer = window.setTimeout(() => {
+          if (!richScroll()) {
+            heroVideo?.style.removeProperty('transform');
+            heroContent?.style.removeProperty('transform');
+            pushSections.forEach((sec) => { sec.style.removeProperty('transform'); sec.style.removeProperty('opacity'); pushOffsets.delete(sec); });
+            parallaxEls.forEach((el) => { el.style.removeProperty('transform'); parallaxLast.delete(el); });
+          }
           if (isTouchView()) {
             activeMobileCard = null;
             cards.forEach((c) => c.classList.remove('is-playing'));

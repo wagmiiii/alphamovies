@@ -11,7 +11,7 @@ import site from '../content/site.json';
     <section class="page-head">
       <div class="wrap">
         <span class="mono kicker">About and credentials</span>
-        <h1>Proof, not <span class="gold glitch-text" data-text="promises.">promises.</span></h1>
+        <h1>Proof, not <span class="gold glitch-text" data-text="promises." data-alt="excuses.,vibes.,talk.,hype.">promises.</span></h1>
         <p>Who we are, what we shoot with and the brands we have worked with.</p>
       </div>
     </section>
@@ -51,14 +51,14 @@ import site from '../content/site.json';
         <div class="sec-head reveal">
           <div>
             <span class="mono kicker">The team</span>
-            <h2>People behind the <span class="gold glitch-text" data-text="frames.">frames.</span></h2>
+            <h2>People behind the <span class="gold glitch-text" data-text="frames." data-alt="scenes.,chaos.,magic.,reels.">frames.</span></h2>
           </div>
           <p>Directors, editors and crew who work with Alpha Movies on set and in the edit.</p>
         </div>
         {credentials.team.map((member) => (
           <div class="split reverse team-row">
             <div class="media-frame portrait-frame reveal-clip" data-parallax="0.06">
-              <img src={member.photo} alt={`${member.name}, ${member.role} at Alpha Movies`} loading="lazy" width="4000" height="6000" />
+              <img src={member.photo} alt={`${member.name}, ${member.role} at Alpha Movies`} loading="lazy" decoding="async" width="4000" height="6000" />
             </div>
             <div class="reveal">
               <span class="mono kicker">{member.role}</span>
@@ -83,7 +83,7 @@ import site from '../content/site.json';
         <div class="sec-head reveal">
           <div>
             <span class="mono kicker">Credentials</span>
-            <h2>The <span class="gold glitch-text" data-text="record.">record.</span></h2>
+            <h2>The <span class="gold glitch-text" data-text="record." data-alt="receipts.,proof.,log.,brag.">record.</span></h2>
           </div>
           
         </div>
@@ -147,7 +147,7 @@ import site from '../content/site.json';
       <div class="wrap">
         <div>
           <span class="mono kicker">Ready to check us on set?</span>
-          <h2>Book a <span class="gold glitch-text" data-text="date.">date.</span></h2>
+          <h2>Book a <span class="gold glitch-text" data-text="date." data-alt="slot.,day.,shoot.,want.">date.</span></h2>
         </div>
         <a class="btn" href="/book">Start a booking <span class="arrow">&rarr;</span></a>
       </div>
