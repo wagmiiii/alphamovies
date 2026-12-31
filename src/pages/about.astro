@@ -50,6 +50,38 @@ import site from '../content/site.json';
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
+            <span class="mono kicker">The team</span>
+            <h2>People behind the <span class="gold glitch-text" data-text="frames.">frames.</span></h2>
+          </div>
+          <p>Directors, editors and crew who work with Alpha Movies on set and in the edit.</p>
+        </div>
+        {credentials.team.map((member) => (
+          <div class="split reverse team-row">
+            <div class="media-frame portrait-frame reveal-clip" data-parallax="0.06">
+              <img src={member.photo} alt={`${member.name}, ${member.role} at Alpha Movies`} loading="lazy" width="4000" height="6000" />
+            </div>
+            <div class="reveal">
+              <span class="mono kicker">{member.role}</span>
+              <h2 class="glitch-text" data-text={member.name}>{member.name}</h2>
+              <p style="margin-top:1.5rem;color:var(--muted)">{member.bio}</p>
+              <p style="color:var(--muted)">{member.bio2}</p>
+              <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem">
+                <a class="btn btn--ghost" href={member.instagram} target="_blank" rel="noopener">Instagram <span class="arrow">&#8599;</span></a>
+                <a class="btn btn--ghost" href={member.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">&#8599;</span></a>
+                <a class="btn btn--ghost" href={member.website} target="_blank" rel="noopener">HO3 Media <span class="arrow">&#8599;</span></a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
             <span class="mono kicker">Credentials</span>
             <h2>The <span class="gold glitch-text" data-text="record.">record.</span></h2>
           </div>

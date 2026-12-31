@@ -115,6 +115,19 @@ collections:
             fields:
               - { name: name, label: Client name, widget: string }
               - { name: logo, label: Logo image (light or white PNG), widget: image }
+          - name: team
+            label: Team members
+            widget: list
+            summary: "{{fields.name}} - {{fields.role}}"
+            fields:
+              - { name: name, label: Full name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: bio, label: Bio paragraph 1, widget: text }
+              - { name: bio2, label: Bio paragraph 2, widget: text }
+              - { name: instagram, label: Instagram URL, widget: string }
+              - { name: linkedin, label: LinkedIn URL, widget: string }
+              - { name: website, label: Website URL, widget: string }
           - { name: brands, label: Brand collaborations, widget: list, field: { name: brand, label: Brand, widget: string } }
           - { name: press, label: Press mentions, widget: list, field: { name: mention, label: Mention, widget: string } }
           - { name: credentialsNote, label: Credentials note, widget: string }
