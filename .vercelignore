@@ -1,0 +1,20 @@
+# Large source media and raw files. Web clips live in public/media instead.
+raw_footage/
+showreel/
+bts/
+clients/
+ojude oba.mp4
+Alpha_Movies_Proposal.pptx
+Alpha_Movies_Proposal.pptx.pdf
+boy_concept_headshot.png
+alpha_movies_logo.png
+
+# Local tooling and build output. Vercel builds the site itself.
+node_modules/
+dist/
+.astro/
+.vercel/
+.agents/
+.env*
+*.log
+skills-lock.json
