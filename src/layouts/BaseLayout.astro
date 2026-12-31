@@ -33,7 +33,12 @@ const structuredData = {
       email: site.email,
       telephone: site.phoneDisplay,
       founder: { '@type': 'Person', name: credentials.founderName },
-      address: { '@type': 'PostalAddress', addressCountry: 'NG' },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Kano',
+        addressRegion: 'Kano',
+        addressCountry: 'NG',
+      },
       areaServed: { '@type': 'Country', name: 'Nigeria' },
       sameAs: [site.instagram, site.youtube],
       knowsAbout: [
