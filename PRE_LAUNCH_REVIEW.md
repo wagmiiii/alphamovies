@@ -5,6 +5,31 @@ Nothing was fixed. Ranked by risk. Anything touching auth, payments or user data
 
 Priority key: **P0** = fix before launch · **P1** = fix at launch · **P2** = likely to break later · **P3** = content/ops.
 
+## Status (updated 2026-12-31)
+
+Done:
+- 2 (Decap pinned to 3.6.4 with SRI hash)
+- 3 (editorial workflow added in `public/admin/config.yml`; branch protection still needs GitHub settings)
+- 5 (price note now says to confirm payment terms on WhatsApp)
+- 6 (privacy line in the booking form + `/privacy` page)
+- 7 (`maxlength` on form fields, `min` today on date)
+- 8 (security headers + CSP in `vercel.json`; admin has its own CSP for Decap)
+- 10 (`decap-server` moved to devDependencies)
+- 11 (CMS links checked for `http:`/`https:` before render)
+- 14 (root Ezekiel photo untracked from Git)
+- 15 (hero video `preload="metadata"`; team photo srcset skipped to keep the original photo)
+- 18 (README price line updated)
+
+Still open (needs owner action or a service):
+- 1 (GitHub OAuth app + helper function)
+- 4 (repo private or 2FA on GitHub)
+- 9 (Astro 7 upgrade after launch)
+- 12 (`vercel git connect` after branch protection)
+- 13 (deploy from Git instead of local denylist)
+- 16, 21 (after domain is bought)
+- 17 (external media storage decision)
+- 19, 20 (confirm contact details, years and client list)
+
 ---
 
 ## P0 — Auth, payments, user data

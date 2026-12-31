@@ -11,6 +11,8 @@ backend:
   repo: wagmiiii/alphamovies
   branch: main
 
+publish_mode: editorial_workflow
+
 site_url: https://alphamovies-one.vercel.app
 display_url: https://alphamovies-one.vercel.app
 
