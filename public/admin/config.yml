@@ -71,16 +71,31 @@ collections:
           - { name: instagramHandle, label: Instagram handle, widget: string }
           - { name: youtube, label: YouTube URL, widget: string }
           - { name: youtubeHandle, label: YouTube handle, widget: string }
-          - { name: startingPrice, label: Packages starting price, widget: string, hint: "Use TBD until the price list is confirmed." }
+          - { name: startingPrice, label: Packages starting price, widget: string }
           - { name: priceNote, label: Price note, widget: text }
-          - name: priceTiers
-            label: Package rows
+          - { name: documentaryNote, label: Documentary custom note, widget: text }
+          - name: weddingPackages
+            label: Wedding packages
             widget: list
             summary: "{{fields.name}} - {{fields.price}}"
             fields:
               - { name: name, label: Package name, widget: string }
               - { name: price, label: Price, widget: string }
-              - { name: detail, label: Short detail, widget: string }
+              - name: items
+                label: What is included
+                widget: list
+                field: { name: item, label: Item, widget: string }
+          - name: corporatePackages
+            label: Corporate event packages
+            widget: list
+            summary: "{{fields.name}} - {{fields.price}}"
+            fields:
+              - { name: name, label: Package name, widget: string }
+              - { name: price, label: Price, widget: string }
+              - name: items
+                label: What is included
+                widget: list
+                field: { name: item, label: Item, widget: string }
 
       - name: credentials
         label: Credentials page

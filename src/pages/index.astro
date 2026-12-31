@@ -17,12 +17,8 @@ const marqueeItems = [
   ...credentials.brands.map((b) => ({ name: b, logo: '' })),
 ];
 const marqueeLoop = [...marqueeItems, ...marqueeItems];
-const services = [
-  { num: '01', title: 'Event and wedding films', text: 'Full-day coverage, highlight reels and cinematic edits. Date first, then venue and scope.', price: 'TBD' },
-  { num: '02', title: 'Brand ads and commercials', text: 'Concept, shoot and edit for product drops, campaigns and founder stories.', price: 'TBD' },
-  { num: '03', title: 'Festival and documentary', text: 'Multi-day festival coverage, talks, profiles and long-form edits.', price: 'TBD' },
-  { num: '04', title: 'Aerial and drone', text: 'Cinematic drone work for cities, venues and events.', price: 'TBD' },
-];
+const weddingPackages = site.weddingPackages;
+const corporatePackages = site.corporatePackages;
 ---
 <BaseLayout>
   <Header />
@@ -71,24 +67,68 @@ const services = [
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0" data-push>
+    <section class="section" style="padding-top: 0" data-push id="services">
       <div class="wrap">
         <div class="sec-head reveal">
           <div>
             <span class="mono kicker">What we make</span>
-            <h2>Services</h2>
+            <h2>Services and <span class="gold">pricing.</span></h2>
           </div>
-          <p>{site.priceNote} Package prices start from <strong class="gold">{site.startingPrice}</strong> for now.</p>
+          <p>Clear rates for wedding and corporate events. Documentary work is custom tailored to your story.</p>
         </div>
-        <div class="reveal" data-stagger>
-          {services.map((s) => (
-            <div class="service-row">
-              <span class="num">{s.num}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <div class="price"><span class="mono">From</span><strong>{s.price}</strong></div>
-            </div>
-          ))}
+
+        <div class="pricing-block reveal">
+          <div class="pricing-head">
+            <span class="mono kicker">Wedding events</span>
+            <span class="mono">Charged per event</span>
+          </div>
+          <div class="package-grid" data-stagger>
+            {weddingPackages.map((p) => (
+              <article class="package-card">
+                <div class="package-top">
+                  <h3>{p.name}</h3>
+                  <span class="package-price">{p.price}</span>
+                </div>
+                <ul>
+                  {p.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="pricing-block reveal">
+          <div class="pricing-head">
+            <span class="mono kicker">Corporate events</span>
+            <span class="mono">Charged per event</span>
+          </div>
+          <div class="package-grid" data-stagger>
+            {corporatePackages.map((p) => (
+              <article class="package-card">
+                <div class="package-top">
+                  <h3>{p.name}</h3>
+                  <span class="package-price">{p.price}</span>
+                </div>
+                <ul>
+                  {p.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="pricing-note reveal">
+          <p class="mono">{site.priceNote}</p>
+        </div>
+
+        <div class="pricing-custom reveal">
+          <div>
+            <span class="mono kicker">Documentaries</span>
+            <h3>Custom tailored to your <span class="gold">story.</span></h3>
+            <p>{site.documentaryNote}</p>
+            <p class="mono" style="margin-top:0.9rem;margin-bottom:0">Brand ads and aerial-only jobs are quoted per brief too.</p>
+          </div>
+          <a class="btn" href="/book">Explain your custom needs <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>

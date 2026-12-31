@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../content/site.json';
-const tiers: { name: string; price: string; detail: string }[] = site.priceTiers;
+const weddingPackages = site.weddingPackages;
+const corporatePackages = site.corporatePackages;
 ---
 <BaseLayout title="Book a shoot" description="Send a booking brief to Alpha Movies on WhatsApp. Date first, then venue, scope and deliverables.">
   <Header />
@@ -80,11 +81,13 @@ const tiers: { name: string; price: string; detail: string }[] = site.priceTiers
         </form>
 
         <aside class="book-side reveal">
-          <span class="mono">Packages from</span>
+          <span class="mono">Wedding packages from</span>
           <div class="price-big">{site.startingPrice}</div>
           <p style="color:var(--muted);margin-top:0.6rem;font-size:0.92rem">{site.priceNote}</p>
           <ul>
-            {tiers.map((t) => <li><strong style="color:var(--ink)">{t.name}</strong>: {t.price}. {t.detail}</li>)}
+            {weddingPackages.map((t) => <li><strong style="color:var(--ink)">{t.name}</strong>: {t.price}</li>)}
+            {corporatePackages.map((t) => <li><strong style="color:var(--ink)">Corporate {t.name}</strong>: {t.price}</li>)}
+            <li><strong style="color:var(--ink)">Documentaries</strong>: custom quote from your brief</li>
           </ul>
           <hr class="rule" style="margin-block:1.25rem" />
           <span class="mono">What happens next</span>
