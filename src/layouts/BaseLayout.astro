@@ -76,16 +76,16 @@ const ogImage = new URL('/images/og-image.jpg', base);
                 const next = words[wordIndex];
                 el.textContent = next;
                 el.dataset.text = next;
-              }, 190);
+              }, 130);
             }
             window.setTimeout(() => el.classList.remove('is-glitching'), 640);
           };
           if (words.length > 1) {
-            const period = 4600 + (index % 5) * 800;
+            const period = 2200 + (index % 5) * 300;
             window.setInterval(() => burst(true), period);
             window.setTimeout(() => burst(false), 900 + index * 380);
           } else {
-            window.setInterval(() => burst(false), 6500 + (index % 4) * 900);
+            window.setInterval(() => burst(false), 3600 + (index % 4) * 450);
           }
         });
       }
