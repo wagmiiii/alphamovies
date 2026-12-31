@@ -11,8 +11,8 @@ import site from '../content/site.json';
     <section class="page-head">
       <div class="wrap">
         <span class="mono kicker">About and credentials</span>
-        <h1>Proof, not <span class="gold">promises.</span></h1>
-        <p>Who we are, what we shoot with and the brands we have worked with. Only details we can verify go on this page.</p>
+        <h1>Proof, not <span class="gold glitch-text" data-text="promises.">promises.</span></h1>
+        <p>Who we are, what we shoot with and the brands we have worked with.</p>
       </div>
     </section>
 
@@ -24,10 +24,10 @@ import site from '../content/site.json';
           </div>
           <div class="reveal">
             <span class="mono kicker">Founder</span>
-            <h2>{credentials.founderName}</h2>
+            <h2 class="glitch-text" data-text={credentials.founderName}>{credentials.founderName}</h2>
             <p class="mono" style="margin-top:0.75rem">{credentials.founderTitle}</p>
             <p style="margin-top:1.5rem;color:var(--muted)">
-              Emmanuel Feranmi Odeyale, known as Boy Concept, leads Alpha Movies Ltd. The company was formerly
+              Known as Boy Concept, he leads Alpha Movies Ltd. The company was formerly
               called Tue Tue Concept. The work covers festivals, documentaries, weddings, event reels and brand ads
               across {site.baseLocation}.
             </p>
@@ -51,9 +51,9 @@ import site from '../content/site.json';
         <div class="sec-head reveal">
           <div>
             <span class="mono kicker">Credentials</span>
-            <h2>The <span class="gold">record.</span></h2>
+            <h2>The <span class="gold glitch-text" data-text="record.">record.</span></h2>
           </div>
-          <p>{credentials.credentialsNote}</p>
+          
         </div>
 
         <div class="cred-grid reveal">
@@ -78,7 +78,7 @@ import site from '../content/site.json';
             <ul class="tag-list">
               {credentials.equipment.map((item) => <li>{item}</li>)}
             </ul>
-            <p class="mono" style="margin-top:1rem">{credentials.equipmentNote}</p>
+            
           </div>
         </div>
 
@@ -115,7 +115,7 @@ import site from '../content/site.json';
       <div class="wrap">
         <div>
           <span class="mono kicker">Ready to check us on set?</span>
-          <h2>Book a <span class="gold">date.</span></h2>
+          <h2>Book a <span class="gold glitch-text" data-text="date.">date.</span></h2>
         </div>
         <a class="btn" href="/book">Start a booking <span class="arrow">&rarr;</span></a>
       </div>

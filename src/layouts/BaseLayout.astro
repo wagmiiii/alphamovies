@@ -59,6 +59,13 @@ const ogImage = new URL('/images/og-image.jpg', base);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const root = document.documentElement;
 
+      // Offset headline glitch bursts so they do not fire at the same time.
+      if (!reduce) {
+        document.querySelectorAll<HTMLElement>('.glitch-text').forEach((el) => {
+          el.style.setProperty('--glitch-delay', `${-(Math.random() * 6).toFixed(2)}s`);
+        });
+      }
+
       // Preloader: logo and quote, bar fills, then the logo flies to the header brand
       const preloader = document.querySelector<HTMLElement>('.preloader');
       const loaderLogo = document.querySelector<HTMLElement>('.preloader-logo');

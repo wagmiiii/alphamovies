@@ -15,7 +15,7 @@ const categories = ['All', 'Commercial', 'Cultural Festivals', 'Weddings', 'Docu
     <section class="page-head">
       <div class="wrap">
         <span class="mono kicker">Portfolio</span>
-        <h1>The <span class="gold">work.</span></h1>
+        <h1>The <span class="gold glitch-text" data-text="work.">work.</span></h1>
         <p>Films for brands, festivals, couples and documentary teams. Pick a category, hover to preview and click to play with sound.</p>
       </div>
     </section>
@@ -27,9 +27,6 @@ const categories = ['All', 'Commercial', 'Cultural Festivals', 'Weddings', 'Docu
             <button class:list={['filter', { 'is-active': i === 0 }]} type="button" data-filter={cat}>{cat}</button>
           ))}
         </div>
-        {categories.slice(1).map((cat) => (
-          <p class="mono" style="margin: -0.5rem 0 2.5rem; display: none" data-count={cat}></p>
-        ))}
         <div class="work-masonry">
           {all.map((item) => <WorkCard {...item.data} />)}
         </div>
