@@ -84,7 +84,7 @@ const corporatePackages = site.corporatePackages;
           </div>
           <div class="package-grid" data-stagger>
             {weddingPackages.map((p) => (
-              <article class="package-card">
+              <a class="package-card" href={`/book?type=wedding&package=${encodeURIComponent(p.name)}`} aria-label={`Book ${p.name}, ${p.price}`}>
                 <div class="package-top">
                   <h3>{p.name}</h3>
                   <span class="package-price">{p.price}</span>
@@ -92,7 +92,8 @@ const corporatePackages = site.corporatePackages;
                 <ul>
                   {p.items.map((item) => <li>{item}</li>)}
                 </ul>
-              </article>
+                <span class="package-cta mono">Book this package <span class="arrow">&rarr;</span></span>
+              </a>
             ))}
           </div>
         </div>
@@ -104,7 +105,7 @@ const corporatePackages = site.corporatePackages;
           </div>
           <div class="package-grid" data-stagger>
             {corporatePackages.map((p) => (
-              <article class="package-card">
+              <a class="package-card" href={`/book?type=corporate&package=${encodeURIComponent(p.name)}`} aria-label={`Book ${p.name}, ${p.price}`}>
                 <div class="package-top">
                   <h3>{p.name}</h3>
                   <span class="package-price">{p.price}</span>
@@ -112,7 +113,8 @@ const corporatePackages = site.corporatePackages;
                 <ul>
                   {p.items.map((item) => <li>{item}</li>)}
                 </ul>
-              </article>
+                <span class="package-cta mono">Book this package <span class="arrow">&rarr;</span></span>
+              </a>
             ))}
           </div>
         </div>

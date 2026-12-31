@@ -43,6 +43,21 @@ const corporatePackages = site.corporatePackages;
               <option>Other</option>
             </select>
           </div>
+          <div class="field full">
+            <label for="package">Package (optional)</label>
+            <select id="package" name="package">
+              <option value="">Not sure yet</option>
+              <optgroup label="Wedding events">
+                {weddingPackages.map((p) => <option value={`wedding|${p.name}`}>Wedding &mdash; {p.name} ({p.price})</option>)}
+              </optgroup>
+              <optgroup label="Corporate events">
+                {corporatePackages.map((p) => <option value={`corporate|${p.name}`}>Corporate &mdash; {p.name} ({p.price})</option>)}
+              </optgroup>
+              <optgroup label="Documentary">
+                <option value="documentary|Custom">Documentary &mdash; custom quote</option>
+              </optgroup>
+            </select>
+          </div>
           <div class="field">
             <label for="venue">Venue</label>
             <input id="venue" name="venue" type="text" placeholder="Venue or location name" />
@@ -128,6 +143,7 @@ const corporatePackages = site.corporatePackages;
         'Phone: ' + val('phone'),
         'Date: ' + prettyDate(val('date')),
         'Type: ' + val('type'),
+        'Package: ' + selectedPackage(),
         'Venue: ' + (val('venue') || 'Not stated'),
         'City: ' + val('city'),
         'Duration: ' + (val('duration') || 'Not stated'),
@@ -140,6 +156,40 @@ const corporatePackages = site.corporatePackages;
       ];
       return lines.join('\n');
     }
+
+    function selectedPackage() {
+      const el = document.getElementById('package');
+      if (!el || !el.value) return 'Not sure yet';
+      return el.selectedOptions[0].textContent.trim();
+    }
+
+    // Prefill type and package when the visitor clicks a package on the home page.
+    (function prefillFromLink() {
+      const params = new URLSearchParams(window.location.search);
+      const typeParam = (params.get('type') || '').toLowerCase();
+      const pkgParam = params.get('package') || '';
+      const typeEl = document.getElementById('type');
+      const pkgEl = document.getElementById('package');
+      if (typeEl && typeParam) {
+        const map = { wedding: 'wedding', corporate: 'event or festival', documentary: 'documentary or interview' };
+        const want = map[typeParam] || typeParam;
+        Array.from(typeEl.options).forEach(function (opt) {
+          if (opt.value.toLowerCase() === want || (want === 'event or festival' && opt.value === 'Event or festival')) {
+            typeEl.value = opt.value;
+          }
+        });
+      }
+      if (pkgEl && pkgParam) {
+        const clean = pkgParam.replace(/\s+/g, ' ').trim().toLowerCase();
+        Array.from(pkgEl.options).forEach(function (opt) {
+          const label = opt.textContent.toLowerCase();
+          if (opt.value && (opt.value.toLowerCase() === pkgParam.toLowerCase() || label.indexOf(clean) !== -1)) {
+            if (!pkgEl.value) pkgEl.value = opt.value;
+          }
+        });
+      }
+      if (preview) preview.textContent = buildBrief();
+    })();
 
     form.addEventListener('input', function () {
       preview.textContent = buildBrief();

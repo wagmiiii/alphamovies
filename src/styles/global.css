@@ -262,12 +262,25 @@ p { margin: 0 0 1rem; }
 .pricing-block { margin-top: clamp(2rem, 4vw, 3rem); }
 .pricing-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .pricing-head .kicker { margin-bottom: 0; }
-.package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+.package-grid {
+  display: flex; gap: 1rem; margin-top: 1.25rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+.package-grid::-webkit-scrollbar { height: 6px; }
+.package-grid::-webkit-scrollbar-track { background: var(--bg-2); border: 0; }
+.package-grid::-webkit-scrollbar-thumb { border: 0; min-height: 0; }
 .package-card {
+  flex: 1 0 min(78vw, 300px); scroll-snap-align: start;
   position: relative; border: 1px solid var(--line); background: var(--bg-2);
   padding: 1.5rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 1rem;
+  color: inherit; text-decoration: none; cursor: pointer;
   transition: border-color 0.3s, box-shadow 0.4s, background 0.3s;
 }
+.package-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.package-cta { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold); margin-top: auto; padding-top: 0.4rem; }
+.package-cta .arrow { transition: transform 0.25s; }
+.package-card:hover .package-cta .arrow, .package-card:focus-visible .package-cta .arrow { transform: translateX(4px); }
 .package-card::before {
   content: ''; position: absolute; top: -1px; left: -1px; width: 42%; height: 2px;
   background: linear-gradient(90deg, var(--gold), var(--gold-hi));
@@ -290,7 +303,6 @@ p { margin: 0 0 1rem; }
 .pricing-custom::before { content: ''; position: absolute; top: -1px; left: -1px; width: 46px; height: 46px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
 .pricing-custom h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 0.6rem; }
 .pricing-custom p { color: var(--muted); max-width: 58ch; margin-bottom: 0; }
-@media (max-width: 900px) { .package-grid { grid-template-columns: 1fr; } }
 
 /* About / split */
 .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
