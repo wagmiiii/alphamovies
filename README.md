@@ -8,7 +8,9 @@ Booking and showcase site for Alpha Movies Ltd. Built with Astro. Deploys to Ver
 - Base: Nigeria
 - Prices: TBD until the price list is confirmed
 - Payments: Phase Two only (not built)
-- Domain: to be purchased later. Update `site` in `astro.config.mjs`, `site_url` / `display_url` in `public/admin/config.yml`, and `email` in `src/content/site.json` when the domain is live.
+- Live site: https://alphamovies-one.vercel.app
+- Repo: https://github.com/wagmiiii/alphamovies
+- Note: `alphamovies.vercel.app` belongs to another Vercel project. When a custom domain is bought, update `site` in `astro.config.mjs`, `site_url` / `display_url` in `public/admin/config.yml`, and `email` in `src/content/site.json`.
 - Admin panel: `/admin` (Decap CMS)
 
 ## Local setup
@@ -23,7 +25,7 @@ npm run dev        # site at http://localhost:4321
 Local editing:
 
 ```bash
-npm run cms        # terminal 1, starts decap-server on port 8088
+npm run cms        # terminal 1, starts decap-server on port 8081
 npm run dev        # terminal 2
 ```
 
@@ -31,10 +33,9 @@ Open http://localhost:4321/admin/index.html and click **Login** (local mode need
 
 Live editing on Vercel:
 
-1. Push this folder to a GitHub repository.
-2. Edit `public/admin/config.yml` and replace `YOUR_GITHUB_USER/alpha-movies` with the repo.
-3. Add a GitHub OAuth helper for Decap on Vercel (one small serverless function, or the `vercel-decap-cms-oauth` template). Set `base_url` in `config.yml` to that function URL.
-4. Commit and push. Editors log in at `https://your-domain/admin` with GitHub.
+1. The repo is `wagmiiii/alphamovies` and `public/admin/config.yml` already points to it.
+2. Not yet done: add a GitHub OAuth helper for Decap on Vercel (one small serverless function, or the `vercel-decap-cms-oauth` template) and set `base_url` in `config.yml` to that function URL.
+3. Commit and push. Editors then log in at `https://alphamovies-one.vercel.app/admin` with GitHub.
 
 ## Media
 
@@ -51,8 +52,9 @@ Live editing on Vercel:
 
 ```bash
 npm i -g vercel
-vercel
+vercel --prod --yes
 ```
 
 Framework preset: Astro. Build command: `npm run build`. Output: `dist`.
+`.vercelignore` keeps source media (`raw_footage/`, `showreel/`, `bts/`, `ojude oba.mp4`) out of uploads. Patterns there must be anchored to the project root with `/` so they do not hide `public/media/clients/`.
 Add the purchased domain in the Vercel dashboard under Project Settings > Domains.

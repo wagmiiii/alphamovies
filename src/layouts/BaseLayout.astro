@@ -280,11 +280,13 @@ const desc = description ?? site.heroText;
         cards.forEach((c) => {
           if (c === except) return;
           c.querySelector('video')?.pause();
+          c.classList.remove('is-playing');
         });
       };
 
       const pauseAllPreviews = () => {
         activeMobileCard = null;
+        cards.forEach((c) => c.classList.remove('is-playing'));
         pauseOtherPreviews(null);
       };
 
@@ -300,12 +302,14 @@ const desc = description ?? site.heroText;
           if (!video) return;
           if (ratio >= 0.6 && !activeMobileCard) {
             activeMobileCard = card;
+            card.classList.add('is-playing');
             pauseOtherPreviews(card);
             video.muted = true;
             video.loop = true;
             video.play().catch(() => {});
           } else if (ratio === 0 && activeMobileCard === card) {
             video.pause();
+            card.classList.remove('is-playing');
             activeMobileCard = null;
           }
         });
@@ -323,6 +327,7 @@ const desc = description ?? site.heroText;
                 if (activeMobileCard !== card) {
                   pauseOtherPreviews(card);
                   activeMobileCard = card;
+                  card.classList.add('is-playing');
                   video.muted = true;
                   video.loop = true;
                   video.currentTime = 0;
@@ -330,6 +335,7 @@ const desc = description ?? site.heroText;
                 }
               } else if (activeMobileCard === card && (!entry.isIntersecting || entry.intersectionRatio < 0.6)) {
                 video.pause();
+                card.classList.remove('is-playing');
                 activeMobileCard = null;
               }
             });
@@ -363,6 +369,7 @@ const desc = description ?? site.heroText;
         resizeTimer = window.setTimeout(() => {
           if (isTouchView()) {
             activeMobileCard = null;
+            cards.forEach((c) => c.classList.remove('is-playing'));
             playInViewPreviews();
           } else {
             pauseAllPreviews();

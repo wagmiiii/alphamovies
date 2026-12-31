@@ -210,6 +210,8 @@ p { margin: 0 0 1rem; }
 .work-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
 .work-card:hover img, .work-card:focus-visible img { transform: scale(1.04); opacity: 0; }
 .work-card:hover video, .work-card:focus-visible video { opacity: 1; }
+.work-card.is-playing video { opacity: 1; }
+.work-card.is-playing img { opacity: 0; transform: scale(1.04); }
 .work-card .meta { padding: 1rem 1rem 1.1rem; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
 .work-card .meta h3 { font-size: 1.45rem; letter-spacing: 0.02em; }
 .work-card .meta .mono { white-space: nowrap; }

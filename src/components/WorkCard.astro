@@ -26,7 +26,7 @@ const { title, client, category, year, video, poster, description, vertical } = 
 >
   <div class="media" style={vertical ? 'aspect-ratio: 9 / 16' : undefined}>
     <img src={poster} alt={`${title} still frame`} loading="lazy" width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} />
-    <video src={video} muted loop playsinline preload="none" poster={poster} tabindex="-1"></video>
+    <video src={video} muted loop playsinline preload="metadata" poster={poster} tabindex="-1"></video>
     <span class="play" aria-hidden="true">&#9654;</span>
   </div>
   <div class="meta">
