@@ -81,7 +81,8 @@ p { margin: 0 0 1rem; }
 .btn:hover { background: var(--gold-hi); transform: translateY(-2px); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn--ghost:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
-.btn .arrow { transition: transform 0.25s; }
+.btn .arrow { display: inline-flex; transition: transform 0.25s; }
+.btn .arrow svg { width: 1.05em; height: 1.05em; display: block; }
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* Header */
@@ -132,7 +133,9 @@ p { margin: 0 0 1rem; }
   .nav > a::before { content: "0" counter(navi); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--gold); }
   .nav > a::after { content: "."; color: var(--gold); margin-left: -0.75rem; }
   .nav > a:hover, .nav > a:focus-visible, .nav > a[aria-current="page"] { color: var(--gold-hi); }
-  .nav > a[aria-current="page"]::after { content: "\2197"; font-size: 0.5em; margin-left: 0; color: var(--gold); }
+  .nav > a[aria-current="page"]::after { content: none; }
+  .nav > a .nav-arrow { width: 0.42em; height: 0.42em; align-self: center; color: var(--gold); transition: transform 0.25s var(--ease); }
+  .nav > a:hover .nav-arrow, .nav > a:focus-visible .nav-arrow { transform: translateX(0.12em); }
   .nav { counter-reset: navi; }
   .nav.is-open > a { animation: menu-in 0.45s var(--ease) both; }
   .nav.is-open > a:nth-child(1) { animation-delay: 0.04s; }
