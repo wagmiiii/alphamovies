@@ -6,14 +6,53 @@ import '@fontsource/manrope/800.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import site from '../content/site.json';
+import credentials from '../content/credentials.json';
 
 interface Props { title?: string; description?: string; }
 const { title, description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.brandName}` : `${site.brandName} | Video production in Nigeria`;
 const desc = description ?? site.heroText;
 const base = Astro.site ?? Astro.url;
+const baseUrl = base.toString().replace(/\/$/, '/');
 const canonical = new URL(Astro.url.pathname, base);
 const ogImage = new URL('/images/og-image.jpg', base);
+const logo = new URL('/images/logo-wordmark.png', base);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${baseUrl}#organization`,
+      name: site.brandName,
+      legalName: site.legalName,
+      url: baseUrl,
+      logo: logo.href,
+      image: ogImage.href,
+      description: site.heroText,
+      email: site.email,
+      telephone: site.phoneDisplay,
+      founder: { '@type': 'Person', name: credentials.founderName },
+      address: { '@type': 'PostalAddress', addressCountry: 'NG' },
+      areaServed: { '@type': 'Country', name: 'Nigeria' },
+      sameAs: [site.instagram, site.youtube],
+      knowsAbout: [
+        'Wedding videography',
+        'Corporate video production',
+        'Festival coverage',
+        'Documentary filmmaking',
+        'Drone videography',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}#website`,
+      url: baseUrl,
+      name: site.brandName,
+      publisher: { '@id': `${baseUrl}#organization` },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -44,6 +83,7 @@ const ogImage = new URL('/images/og-image.jpg', base);
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
