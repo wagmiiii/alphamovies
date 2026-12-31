@@ -14,10 +14,10 @@
     "@fontsource/bebas-neue": "^6.0.0",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@fontsource/manrope": "^6.0.0",
-    "astro": "^5.18.2",
-    "decap-server": "^3.12.1"
+    "astro": "^5.18.2"
   },
   "devDependencies": {
+    "decap-server": "^3.12.1",
     "puppeteer-core": "^26.3.0",
     "sharp": "^0.35.6"
   }

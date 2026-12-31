@@ -22,15 +22,15 @@ const corporatePackages = site.corporatePackages;
         <form class="form" id="booking-form" novalidate>
           <div class="field">
             <label for="name">Your name *</label>
-            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" />
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name" maxlength="100" />
           </div>
           <div class="field">
             <label for="phone">Phone or WhatsApp *</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+234..." />
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+234..." maxlength="30" />
           </div>
           <div class="field">
             <label for="date">Event or shoot date *</label>
-            <input id="date" name="date" type="date" required />
+            <input id="date" name="date" type="date" required min={new Date().toISOString().slice(0, 10)} />
           </div>
           <div class="field">
             <label for="type">Type of shoot *</label>
@@ -60,34 +60,35 @@ const corporatePackages = site.corporatePackages;
           </div>
           <div class="field">
             <label for="venue">Venue</label>
-            <input id="venue" name="venue" type="text" placeholder="Venue or location name" />
+            <input id="venue" name="venue" type="text" placeholder="Venue or location name" maxlength="120" />
           </div>
           <div class="field">
             <label for="city">City and state *</label>
-            <input id="city" name="city" type="text" required placeholder="For example: Kano, Kano State" />
+            <input id="city" name="city" type="text" required placeholder="For example: Kano, Kano State" maxlength="100" />
           </div>
           <div class="field">
             <label for="duration">Duration or hours</label>
-            <input id="duration" name="duration" type="text" placeholder="For example: 6 hours, 2 days" />
+            <input id="duration" name="duration" type="text" placeholder="For example: 6 hours, 2 days" maxlength="60" />
           </div>
           <div class="field">
             <label for="budget">Budget range (optional)</label>
-            <input id="budget" name="budget" type="text" placeholder="TBD is fine" />
+            <input id="budget" name="budget" type="text" placeholder="TBD is fine" maxlength="60" />
           </div>
           <div class="field full">
             <label for="deliverables">Deliverables</label>
-            <textarea id="deliverables" name="deliverables" placeholder="For example: 3-minute highlight reel, 1 full ceremony edit, 5 vertical clips"></textarea>
+            <textarea id="deliverables" name="deliverables" placeholder="For example: 3-minute highlight reel, 1 full ceremony edit, 5 vertical clips" maxlength="600"></textarea>
           </div>
           <div class="field full">
             <label for="reference">Link to a past video you like (optional)</label>
-            <input id="reference" name="reference" type="text" inputmode="url" placeholder="https://..." />
+            <input id="reference" name="reference" type="text" inputmode="url" placeholder="https://..." maxlength="300" />
           </div>
           <div class="field full">
             <label for="notes">Anything else (optional)</label>
-            <textarea id="notes" name="notes" placeholder="Team size, mood, must-have shots, deadline"></textarea>
+            <textarea id="notes" name="notes" placeholder="Team size, mood, must-have shots, deadline" maxlength="600"></textarea>
           </div>
           <div class="field full">
             <button class="btn" type="submit">Send brief on WhatsApp <span class="arrow">&rarr;</span></button>
+            <p class="form-note">We use these details only to reply about your booking. The brief opens in WhatsApp. Read our <a href="/privacy" style="color:var(--gold)">privacy note</a>.</p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             <noscript>
               <p class="mono">JavaScript is off. Message us directly on <a href={`https://wa.me/${site.whatsapp}`} style="color:var(--gold)">WhatsApp {site.phoneDisplay}</a>.</p>

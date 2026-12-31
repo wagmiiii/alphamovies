@@ -173,11 +173,24 @@ const ogImage = new URL('/images/og-image.jpg', base);
       const header = document.querySelector('.site-header');
       const onHeaderScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
       onHeaderScroll();
-      const menuBtn = document.querySelector('.menu-btn');
-      const nav = document.querySelector('.nav');
+      const menuBtn = document.querySelector<HTMLElement>('.menu-btn');
+      const menuLabel = menuBtn?.querySelector<HTMLElement>('.menu-btn-label');
+      const nav = document.querySelector<HTMLElement>('.nav');
+      const setMenu = (open: boolean) => {
+        nav?.classList.toggle('is-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
       menuBtn?.addEventListener('click', () => {
-        const open = nav?.classList.toggle('is-open');
-        menuBtn.setAttribute('aria-expanded', String(!!open));
+        setMenu(!nav?.classList.contains('is-open'));
+      });
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav?.classList.contains('is-open')) setMenu(false);
       });
 
       // Stagger delays for groups

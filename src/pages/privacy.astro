@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../content/site.json';
+---
+<BaseLayout title="Privacy note" description="How Alpha Movies handles the details you send through the booking form.">
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">Privacy</span>
+        <h1>Your <span class="gold glitch-text" data-text="details." data-alt="data.,info.,brief.">details.</span></h1>
+        <p>How we handle the details you send through the booking form.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2rem, 4vw, 3.5rem)">
+      <div class="wrap" style="max-width: 72ch">
+        <h2>What we collect</h2>
+        <p style="color:var(--muted)">The booking form asks for your name, phone number, event date, city and the other details you choose to type, such as venue, budget and notes.</p>
+
+        <h2 style="margin-top:2rem">Why we use it</h2>
+        <p style="color:var(--muted)">We use these details only to reply to your booking and prepare a quote. We do not sell your details and we do not use them for ads.</p>
+
+        <h2 style="margin-top:2rem">Where it goes</h2>
+        <p style="color:var(--muted)">This website does not store your details on a server. When you press send, the brief opens in WhatsApp on your device so you can send it to us. WhatsApp then handles the message under its own privacy terms.</p>
+
+        <h2 style="margin-top:2rem">Your choice</h2>
+        <p style="color:var(--muted)">You can skip any field marked optional. To ask us for a copy of your message or to delete it, contact us on WhatsApp at {site.phoneDisplay} or by email at <a href={`mailto:${site.email}`} style="color:var(--gold)">{site.email}</a>.</p>
+
+        <p class="mono" style="margin-top:2rem;color:var(--muted)">This site does not use analytics or tracking cookies.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

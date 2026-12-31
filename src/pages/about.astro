@@ -4,6 +4,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import credentials from '../content/credentials.json';
 import site from '../content/site.json';
+const safeUrl = (v: string) => {
+  try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '#'; } catch { return '#'; }
+};
+const instagram = safeUrl(site.instagram);
+const youtube = safeUrl(site.youtube);
 ---
 <BaseLayout title="About" description="About Alpha Movies Ltd. Registration details, founder, equipment, brand collaborations and press.">
   <Header />
@@ -66,9 +71,9 @@ import site from '../content/site.json';
               <p style="margin-top:1.5rem;color:var(--muted)">{member.bio}</p>
               <p style="color:var(--muted)">{member.bio2}</p>
               <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem">
-                <a class="btn btn--ghost" href={member.instagram} target="_blank" rel="noopener">Instagram <span class="arrow">&#8599;</span></a>
-                <a class="btn btn--ghost" href={member.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arrow">&#8599;</span></a>
-                <a class="btn btn--ghost" href={member.website} target="_blank" rel="noopener">HO3 Media <span class="arrow">&#8599;</span></a>
+                <a class="btn btn--ghost" href={safeUrl(member.instagram)} target="_blank" rel="noopener">Instagram <span class="arrow">&#8599;</span></a>
+                <a class="btn btn--ghost" href={safeUrl(member.linkedin)} target="_blank" rel="noopener">LinkedIn <span class="arrow">&#8599;</span></a>
+                <a class="btn btn--ghost" href={safeUrl(member.website)} target="_blank" rel="noopener">HO3 Media <span class="arrow">&#8599;</span></a>
               </div>
             </div>
           </div>
@@ -97,9 +102,9 @@ import site from '../content/site.json';
             <dt>Base</dt><dd>{credentials.baseLocation}</dd>
             <dt>Channels</dt>
             <dd>
-              <a href={site.instagram} target="_blank" rel="noopener" style="color:var(--gold)">Instagram {site.instagramHandle}</a>
+              <a href={instagram} target="_blank" rel="noopener" style="color:var(--gold)">Instagram {site.instagramHandle}</a>
               &nbsp;&middot;&nbsp;
-              <a href={site.youtube} target="_blank" rel="noopener" style="color:var(--gold)">YouTube {site.youtubeHandle}</a>
+              <a href={youtube} target="_blank" rel="noopener" style="color:var(--gold)">YouTube {site.youtubeHandle}</a>
             </dd>
           </dl>
         </div>

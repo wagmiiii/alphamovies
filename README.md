@@ -6,7 +6,8 @@ Booking and showcase site for Alpha Movies Ltd. Built with Astro. Deploys to Ver
 
 - WhatsApp: +234 703 992 2663 (`2347039922663`)
 - Base: Nigeria
-- Prices: TBD until the price list is confirmed
+- Prices: wedding from ₦250,000, corporate from ₦350,000, documentary by quote. Edit in `src/content/site.json` or the CMS.
+- Privacy note page: `/privacy`
 - Payments: Phase Two only (not built)
 - Live site: https://alphamovies-one.vercel.app
 - Repo: https://github.com/wagmiiii/alphamovies

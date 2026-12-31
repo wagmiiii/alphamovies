@@ -1,6 +1,10 @@
 ---
 import site from '../content/site.json';
 const path = Astro.url.pathname;
+const safeUrl = (v: string) => {
+  try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '#'; } catch { return '#'; }
+};
+const instagram = safeUrl(site.instagram);
 const links = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
@@ -17,8 +21,18 @@ const links = [
       {links.map((l) => (
         <a href={l.href} aria-current={path === l.href || (l.href !== '/' && path.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a>
       ))}
+      <div class="nav-foot">
+        <a class="btn nav-cta" href="/book">Book a shoot <span class="arrow">&rarr;</span></a>
+        <div class="nav-social">
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+          <a href={instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
+        </div>
+      </div>
     </nav>
     <a class="btn header-cta" href="/book">Book a shoot <span class="arrow">&rarr;</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-btn-label">Menu</span>
+    </button>
   </div>
 </header>

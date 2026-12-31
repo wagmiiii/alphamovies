@@ -1,5 +1,10 @@
 ---
 import site from '../content/site.json';
+const safeUrl = (v: string) => {
+  try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '#'; } catch { return '#'; }
+};
+const instagram = safeUrl(site.instagram);
+const youtube = safeUrl(site.youtube);
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -18,8 +23,8 @@ import site from '../content/site.json';
         <span class="mono">Contact</span>
         <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
-        <a href={site.youtube} target="_blank" rel="noopener">YouTube {site.youtubeHandle}</a>
+        <a href={instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
+        <a href={youtube} target="_blank" rel="noopener">YouTube {site.youtubeHandle}</a>
         <a href="https://boy-concept.vercel.app/" target="_blank" rel="noopener">Boy Concept portfolio &#8599;</a>
       </div>
     </div>
