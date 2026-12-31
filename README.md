@@ -4,7 +4,7 @@ Booking and showcase site for Alpha Movies Ltd. Built with Astro. Deploys to Ver
 
 ## Confirmed details
 
-- WhatsApp: +234 701 810 9718 (`2347018109718`)
+- WhatsApp: +234 703 992 2663 (`2347039922663`)
 - Base: Nigeria
 - Prices: TBD until the price list is confirmed
 - Payments: Phase Two only (not built)

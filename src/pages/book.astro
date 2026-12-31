@@ -13,7 +13,7 @@ const corporatePackages = site.corporatePackages;
       <div class="wrap">
         <span class="mono kicker">Bookings</span>
         <h1>Book a <span class="gold glitch-text" data-text="shoot." data-alt="film.,session.,banger.,reel.">shoot.</span></h1>
-        <p>Fill the brief below. It opens WhatsApp with your details already formatted, so we can reply with a quote fast.</p>
+        <p>Fill the brief below. We show it once more so you can check it. Then it opens WhatsApp with your details ready to send.</p>
       </div>
     </section>
 
@@ -116,6 +116,18 @@ const corporatePackages = site.corporatePackages;
       </div>
     </section>
   </main>
+  <div class="confirm-modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="confirm-box">
+      <span class="mono kicker">One last check</span>
+      <h2 id="confirm-title">Check your brief.</h2>
+      <p class="confirm-note">This is what we will send on WhatsApp. Go back if you need to change anything.</p>
+      <div class="confirm-text" id="confirm-text"></div>
+      <div class="confirm-actions">
+        <button class="btn" type="button" id="confirm-send">Send on WhatsApp <span class="arrow">&rarr;</span></button>
+        <button class="btn btn--ghost" type="button" id="confirm-cancel">Go back and edit</button>
+      </div>
+    </div>
+  </div>
   <Footer />
   <script is:inline define:vars={{ waNumber: site.whatsapp }}>
     const form = document.getElementById('booking-form');
@@ -195,6 +207,43 @@ const corporatePackages = site.corporatePackages;
       preview.textContent = buildBrief();
     });
 
+    // Confirmation popup: show the brief on mobile and desktop before sending.
+    const modal = document.getElementById('confirm-modal');
+    const confirmText = document.getElementById('confirm-text');
+    const confirmSend = document.getElementById('confirm-send');
+    const confirmCancel = document.getElementById('confirm-cancel');
+    let briefText = '';
+
+    function openConfirm(text) {
+      briefText = text;
+      confirmText.textContent = text;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      confirmSend.focus();
+    }
+
+    function closeConfirm() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    confirmCancel.addEventListener('click', closeConfirm);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeConfirm();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal.classList.contains('is-open')) closeConfirm();
+    });
+
+    confirmSend.addEventListener('click', function () {
+      const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(briefText);
+      status.textContent = 'Opening WhatsApp with your brief...';
+      closeConfirm();
+      window.open(url, '_blank', 'noopener');
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.checkValidity()) {
@@ -204,9 +253,8 @@ const corporatePackages = site.corporatePackages;
       }
       const text = buildBrief();
       preview.textContent = text;
-      const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
-      status.textContent = 'Opening WhatsApp with your brief...';
-      window.open(url, '_blank', 'noopener');
+      status.textContent = '';
+      openConfirm(text);
     });
   </script>
 </BaseLayout>
