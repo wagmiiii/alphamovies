@@ -13,8 +13,8 @@ backend:
 
 publish_mode: editorial_workflow
 
-site_url: https://alphamovies-one.vercel.app
-display_url: https://alphamovies-one.vercel.app
+site_url: https://www.alphamovies.ng
+display_url: https://www.alphamovies.ng
 
 media_folder: public/media/uploads
 public_folder: /media/uploads

@@ -9,9 +9,9 @@ Booking and showcase site for Alpha Movies Ltd. Built with Astro. Deploys to Ver
 - Prices: wedding from ₦250,000, corporate from ₦350,000, documentary by quote. Edit in `src/content/site.json` or the CMS.
 - Privacy note page: `/privacy`
 - Payments: Phase Two only (not built)
-- Live site: https://alphamovies-one.vercel.app
+- Live site: https://www.alphamovies.ng (apex redirects to www)
 - Repo: https://github.com/wagmiiii/alphamovies
-- Note: `alphamovies.vercel.app` belongs to another Vercel project. When a custom domain is bought, update `site` in `astro.config.mjs`, `site_url` / `display_url` in `public/admin/config.yml`, and `email` in `src/content/site.json`.
+- Note: `alphamovies.vercel.app` belongs to another Vercel project. The domain is `alphamovies.ng`, registered at go54, with DNS in the go54 zone. Vercel project URL: https://alphamovies-one.vercel.app.
 - Admin panel: `/admin` (Decap CMS)
 
 ## Local setup
@@ -36,7 +36,7 @@ Live editing on Vercel:
 
 1. The repo is `wagmiiii/alphamovies` and `public/admin/config.yml` already points to it.
 2. Not yet done: add a GitHub OAuth helper for Decap on Vercel (one small serverless function, or the `vercel-decap-cms-oauth` template) and set `base_url` in `config.yml` to that function URL.
-3. Commit and push. Editors then log in at `https://alphamovies-one.vercel.app/admin` with GitHub.
+3. Commit and push. Editors then log in at `https://www.alphamovies.ng/admin` with GitHub.
 
 ## Media
 

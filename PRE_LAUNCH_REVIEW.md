@@ -117,10 +117,10 @@ Still open (needs owner action or a service):
 - **Why:** Mobile users wait on big files. Very large images can be slow or memory-heavy to decode on low-end phones.
 - **One-line fix:** Add a smaller `srcset` copy for the team photo (keep the original file as is) and set the hero video to `preload="metadata"`.
 
-### 16. Domain is hard-coded to the Vercel URL
+### 16. Domain is hard-coded to the Vercel URL — RESOLVED
 - **Where:** `astro.config.mjs:6`, `public/admin/config.yml:14-15`, `README.md`
-- **Why:** Canonical, OG tags and the sitemap point to `alphamovies-one.vercel.app`. When the real domain is bought, these break and the OAuth callback must match the new site URL.
-- **One-line fix:** Update all three places in one commit when the domain is bought.
+- **Why:** Canonical, OG tags and the sitemap pointed to `alphamovies-one.vercel.app`. When the real domain is bought, these break and the OAuth callback must match the new site URL.
+- **Status:** Updated to `https://www.alphamovies.ng` on 2026-12-31. The OAuth callback URL step is still open.
 
 ### 17. CMS uploads land inside the Git repo
 - **Where:** `public/admin/config.yml:17-18` (`media_folder: public/media/uploads`)

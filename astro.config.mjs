@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Domain is not bought yet. Replace with the real domain before deploy.
+// Vercel redirects the apex domain to www.
 export default defineConfig({
-  site: 'https://alphamovies-one.vercel.app',
+  site: 'https://www.alphamovies.ng',
   output: 'static',
   integrations: [sitemap()],
 });
