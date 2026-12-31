@@ -11,8 +11,8 @@ backend:
   repo: wagmiiii/alphamovies
   branch: main
 
-site_url: https://alphamovies.vercel.app
-display_url: https://alphamovies.vercel.app
+site_url: https://alphamovies-one.vercel.app
+display_url: https://alphamovies-one.vercel.app
 
 media_folder: public/media/uploads
 public_folder: /media/uploads
