@@ -104,6 +104,18 @@ p { margin: 0 0 1rem; }
 .nav { display: flex; align-items: center; gap: 2rem; }
 .nav a { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+.nav > a { position: relative; }
+.nav > a .nav-arrow { display: none; }
+@media (min-width: 861px) {
+  .nav > a::after {
+    content: ''; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+    transform: translateX(-50%) scaleX(0); transform-origin: center; opacity: 0;
+    transition: transform 0.35s var(--ease), opacity 0.25s;
+  }
+  .nav > a:hover::after { transform: translateX(-50%) scaleX(0.55); opacity: 0.55; }
+  .nav > a[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); opacity: 1; box-shadow: 0 0 12px rgba(229, 178, 60, 0.65); }
+}
 .header-cta { padding: 0.75rem 1.1rem; }
 .menu-btn { display: none; align-items: center; gap: 0.55rem; background: rgba(10, 9, 7, 0.6); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.55rem 0.9rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 .menu-btn:hover { border-color: var(--gold); color: var(--gold); }
@@ -134,7 +146,7 @@ p { margin: 0 0 1rem; }
   .nav > a::after { content: "."; color: var(--gold); margin-left: -0.75rem; }
   .nav > a:hover, .nav > a:focus-visible, .nav > a[aria-current="page"] { color: var(--gold-hi); }
   .nav > a[aria-current="page"]::after { content: none; }
-  .nav > a .nav-arrow { width: 0.42em; height: 0.42em; align-self: center; color: var(--gold); transition: transform 0.25s var(--ease); }
+  .nav > a .nav-arrow { display: inline-block; width: 0.42em; height: 0.42em; align-self: center; color: var(--gold); transition: transform 0.25s var(--ease); }
   .nav > a:hover .nav-arrow, .nav > a:focus-visible .nav-arrow { transform: translateX(0.12em); }
   .nav { counter-reset: navi; }
   .nav.is-open > a { animation: menu-in 0.45s var(--ease) both; }
