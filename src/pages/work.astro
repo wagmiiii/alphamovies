@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WorkCard from '../components/WorkCard.astro';
-import Lightbox from '../components/Lightbox.astro';
 import { getCollection } from 'astro:content';
 
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -16,7 +15,7 @@ const categories = ['All', 'Commercial', 'Cultural Festivals', 'Weddings', 'Docu
       <div class="wrap">
         <span class="mono kicker">Portfolio</span>
         <h1>The <span class="gold glitch-text" data-text="work." data-alt="reel.,heat.,films.,sets.">work.</span></h1>
-        <p>Films for brands, festivals, couples and documentary teams. Pick a category, hover to preview and click to play with sound.</p>
+        <p>Films for brands, festivals, couples and documentary teams. Pick a category, hover to preview and open a film to watch it with sound.</p>
       </div>
     </section>
 
@@ -28,12 +27,11 @@ const categories = ['All', 'Commercial', 'Cultural Festivals', 'Weddings', 'Docu
           ))}
         </div>
         <div class="work-masonry">
-          {all.map((item) => <WorkCard {...item.data} />)}
+          {all.map((item) => <WorkCard {...item.data} slug={item.id} />)}
         </div>
       </div>
     </section>
 
   </main>
-  <Lightbox />
   <Footer />
 </BaseLayout>

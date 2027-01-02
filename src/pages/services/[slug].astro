@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import site from '../../content/site.json';
+import { services } from '../../content/services';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const films = service.films
+  .map((slug) => all.find((item) => item.id === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+const packages =
+  service.packagesKey === 'weddingPackages'
+    ? site.weddingPackages
+    : service.packagesKey === 'corporatePackages'
+      ? site.corporatePackages
+      : [];
+
+const base = Astro.site ?? Astro.url;
+const baseUrl = base.toString().replace(/\/$/, '');
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    provider: { '@id': `${baseUrl}#organization` },
+    areaServed: { '@type': 'Country', name: 'Nigeria' },
+    url: `${baseUrl}/services/${service.slug}`,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${baseUrl}/prices` },
+      { '@type': 'ListItem', position: 3, name: service.name, item: `${baseUrl}/services/${service.slug}` },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout title={service.title} description={service.description} schema={schema}>
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">{service.kicker}</span>
+        <h1>{service.h1} <span class="gold glitch-text" data-text={service.glitch} data-alt={service.glitchAlt}>{service.glitch}</span></h1>
+        {service.intro.map((line) => <p>{line}</p>)}
+        <div class="hero-cta" style="margin-top:1.5rem">
+          <a class="btn" href={service.bookHref}>{service.bookLabel} <span class="arrow">&rarr;</span></a>
+          <a class="btn btn--ghost" href="/prices">See all prices</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2rem, 4vw, 3.5rem)">
+      <div class="wrap">
+        <div class="pricing-block reveal">
+          <div class="pricing-head">
+            <span class="mono kicker">{service.priceHeading}</span>
+          </div>
+          {packages.length > 0 ? (
+            <div class="package-grid" data-stagger>
+              {packages.map((p) => (
+                <a
+                  class="package-card"
+                  href={`/book?type=${service.packagesKey === 'weddingPackages' ? 'wedding' : 'corporate'}&package=${encodeURIComponent(p.name)}`}
+                  aria-label={`Book ${p.name}, ${p.price}`}
+                >
+                  <div class="package-top">
+                    <h3>{p.name}</h3>
+                    <span class="package-price">{p.price}</span>
+                  </div>
+                  <ul>
+                    {p.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                  <span class="package-cta mono">Book this package <span class="arrow">&rarr;</span></span>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <ul class="price-lines reveal">
+              {service.priceLines?.map((line) => <li>{line}</li>)}
+            </ul>
+          )}
+          {service.priceNote && (
+            <div class="pricing-note reveal">
+              <p class="mono">{service.priceNote}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {films.length > 0 && (
+      <>
+        <hr class="rule" />
+        <section class="section" data-push>
+          <div class="wrap">
+            <div class="sec-head reveal">
+              <div>
+                <span class="mono kicker">Showcase</span>
+                <h2>{service.filmsTitle}</h2>
+              </div>
+              {service.filmsNote && <p>{service.filmsNote}</p>}
+            </div>
+            <div class="work-masonry">
+              {films.map((item) => <WorkCard {...item.data} slug={item.id} />)}
+            </div>
+            <a class="btn btn--ghost" href="/work" style="margin-top:1.5rem">See all work <span class="arrow">&rarr;</span></a>
+          </div>
+        </section>
+      </>
+    )}
+
+    <hr class="rule" />
+
+    <section class="section" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Questions</span>
+            <h2>{service.name} <span class="gold">questions.</span></h2>
+          </div>
+        </div>
+        <div class="faq reveal">
+          {service.faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band section" data-push style="padding-block: clamp(3rem, 6vw, 5rem)">
+      <div class="wrap">
+        <div>
+          <span class="mono kicker">Have a date in mind?</span>
+          <h2>Let&rsquo;s <span class="gold glitch-text" data-text="shoot it" data-alt="roll it,film it,send it,cut it">shoot it</span><span class="gold">.</span></h2>
+        </div>
+        <a class="btn" href={service.bookHref}>{service.bookLabel} <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

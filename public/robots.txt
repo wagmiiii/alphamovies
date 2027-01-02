@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://www.alphamovies.ng/sitemap-index.xml
+Sitemap: https://www.alphamovies.ng/video-sitemap.xml

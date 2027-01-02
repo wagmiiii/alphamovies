@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { title, client, category, year, video, poster, description, vertical } = item.data;
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const related = all
+  .filter((entry) => entry.id !== item.id && entry.data.category === category)
+  .slice(0, 3);
+
+const base = Astro.site ?? Astro.url;
+const baseUrl = base.toString().replace(/\/$/, '');
+const pageUrl = `${baseUrl}/work/${item.id}`;
+const contentUrl = new URL(video, base).href;
+const thumbnailUrl = new URL(poster, base).href;
+const uploadDate = `${year || '2025'}-01-01`;
+
+const bookHref =
+  category === 'Weddings'
+    ? '/book?type=wedding'
+    : category === 'Documentaries'
+      ? '/book?type=documentary'
+      : '/book?type=corporate';
+
+const schema = [
+  {
+    '@type': 'VideoObject',
+    name: title,
+    description: description || `${title} by Alpha Movies Ltd.`,
+    thumbnailUrl: [thumbnailUrl],
+    uploadDate,
+    contentUrl,
+    url: pageUrl,
+    publisher: { '@id': `${baseUrl}#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${baseUrl}/work` },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description || `${title}, a ${category.toLowerCase()} film by Alpha Movies Ltd.`}
+  image={poster}
+  imageAlt={`${title} still frame`}
+  ogType="video.other"
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <section class="page-head film-head">
+      <div class="wrap">
+        <span class="mono kicker">{category}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <div class="film-meta mono">
+          {client && <span>Client: {client}</span>}
+          {year && <span>Year: {year}</span>}
+          <span>By Alpha Movies Ltd</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(1.5rem, 3vw, 2.5rem)">
+      <div class="wrap">
+        <div class="film-player reveal">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={poster}
+            width={vertical ? 720 : 1280}
+            height={vertical ? 1280 : 720}
+            style={vertical ? 'aspect-ratio: 9 / 16; max-height: 80svh; width: auto; max-width: 100%; margin-inline: auto;' : undefined}
+          >
+            <source src={video} type="video/mp4" />
+            Your browser cannot play this video. <a href={video}>Download the film</a>.
+          </video>
+        </div>
+
+        <div class="film-info reveal">
+          <div>
+            <span class="mono kicker">About this film</span>
+            <p>{title} is a {category.toLowerCase()} film by Alpha Movies Ltd{client ? ` for ${client}` : ''}{year ? `, released in ${year}` : ''}. {description}</p>
+          </div>
+          <div class="film-actions">
+            <a class="btn" href={bookHref}>Book a shoot like this <span class="arrow">&rarr;</span></a>
+            <a class="btn btn--ghost" href="/work">All work</a>
+            <a class="btn btn--ghost" href="/prices">See prices</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <>
+        <hr class="rule" />
+        <section class="section" data-push>
+          <div class="wrap">
+            <div class="sec-head reveal">
+              <div>
+                <span class="mono kicker">More {category.toLowerCase()}</span>
+                <h2>Related <span class="gold glitch-text" data-text="films." data-alt="work.,reels.,cuts.">films.</span></h2>
+              </div>
+              <a class="btn btn--ghost" href="/work">See all work <span class="arrow">&rarr;</span></a>
+            </div>
+            <div class="work-masonry">
+              {related.map((entry) => <WorkCard {...entry.data} slug={entry.id} />)}
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+  </main>
+  <Footer />
+</BaseLayout>

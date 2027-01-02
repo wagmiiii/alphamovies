@@ -1,5 +1,6 @@
 ---
 import site from '../content/site.json';
+import { services } from '../content/services';
 const safeUrl = (v: string) => {
   try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '#'; } catch { return '#'; }
 };
@@ -16,8 +17,13 @@ const youtube = safeUrl(site.youtube);
       <div class="footer-links">
         <span class="mono">Explore</span>
         <a href="/work">Work</a>
+        <a href="/prices">Prices</a>
         <a href="/about">About and credentials</a>
         <a href="/book">Book a shoot</a>
+      </div>
+      <div class="footer-links">
+        <span class="mono">Services</span>
+        {services.map((s) => <a href={`/services/${s.slug}`}>{s.name}</a>)}
       </div>
       <div class="footer-links">
         <span class="mono">Contact</span>

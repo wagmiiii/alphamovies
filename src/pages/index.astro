@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WorkCard from '../components/WorkCard.astro';
-import Lightbox from '../components/Lightbox.astro';
 import { getCollection } from 'astro:content';
 import site from '../content/site.json';
 import credentials from '../content/credentials.json';
@@ -57,12 +56,12 @@ const corporatePackages = site.corporatePackages;
             <h2>Frames that <span class="gold glitch-text" data-text="land." data-alt="bang.,hit.,stick.,pop.">land.</span></h2>
           </div>
           <div>
-            <p>Hover to preview. Click to play.</p>
+            <p>Hover to preview. Click to open the film.</p>
             <a class="btn btn--ghost" href="/work" style="margin-top:1rem">See all work <span class="arrow">&rarr;</span></a>
           </div>
         </div>
         <div class="work-masonry">
-          {featured.map((item) => <WorkCard {...item.data} />)}
+          {featured.map((item) => <WorkCard {...item.data} slug={item.id} />)}
         </div>
       </div>
     </section>
@@ -219,7 +218,6 @@ const corporatePackages = site.corporatePackages;
       </div>
     </section>
   </main>
-  <Lightbox />
 
   <script is:inline>
     // Glitch swap for the hero headline word

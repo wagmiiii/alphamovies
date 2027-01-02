@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../content/site.json';
+import { services } from '../content/services';
+
+const base = Astro.site ?? Astro.url;
+const baseUrl = base.toString().replace(/\/$/, '');
+const weddingPackages = site.weddingPackages;
+const corporatePackages = site.corporatePackages;
+
+const priceFactors = [
+  {
+    title: 'Cameras',
+    text: 'Wedding packages include 1 or 2 mirrorless cinematic cameras. More cameras give you more angles.',
+  },
+  {
+    title: 'Drone',
+    text: 'A drone is in the Wedding 2nd and 3rd Packages and the Corporate Apex Package. Drone work is flown with a permitted pilot.',
+  },
+  {
+    title: 'Team size',
+    text: 'Corporate packages move from a team of professional videographers to a full videography team.',
+  },
+  {
+    title: 'Interviews and instant reel',
+    text: 'Executive interviews, testimonials and one instant reel of the event are in the Signature and Apex Packages.',
+  },
+  {
+    title: 'Extras',
+    text: 'A 360 camera booth and a pre-wedding shoot are in the Wedding 3rd Package.',
+  },
+  {
+    title: 'Travel',
+    text: 'Transport and accommodation are not included if the team travels to another state or country.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How much do wedding videos cost?',
+    a: 'Wedding packages start at ₦250,000. The 1st Package is ₦250,000, the 2nd Package is ₦450,000 and the 3rd Package is ₦750,000. Each package is charged per event.',
+  },
+  {
+    q: 'How much do corporate videos cost?',
+    a: 'Corporate event packages start at ₦350,000. The Essential Package is ₦350,000, the Signature Package is ₦500,000 and the Apex Package is ₦800,000. Each package is charged per event.',
+  },
+  {
+    q: 'How much does a documentary cost?',
+    a: 'Documentary pricing is custom tailored to your project. Tell us your idea, scope and deliverables in the booking brief for a quote.',
+  },
+  {
+    q: 'Is transport included in the price?',
+    a: 'No. Transport and accommodation are not included if the team travels to another state or country. We are based in Kano and work across Nigeria.',
+  },
+  {
+    q: 'Can I get a quote for a brand ad or aerial-only job?',
+    a: 'Yes. Brand ads and aerial-only jobs are quoted per brief. Send your brief on the Book page.',
+  },
+  {
+    q: 'How do I confirm payment terms?',
+    a: 'Contact us on WhatsApp to confirm payment terms. You can also send your brief on the Book page and we will reply with scope and a quote.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Prices', item: `${baseUrl}/prices` },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Prices"
+  description="Alpha Movies prices for video production in Nigeria. Wedding packages from ₦250,000, corporate event packages from ₦350,000 and custom documentary quotes."
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="mono kicker">Price guide</span>
+        <h1>Our <span class="gold glitch-text" data-text="prices." data-alt="rates.,plans.,quotes.">prices.</span></h1>
+        <p>Clear rates for wedding and corporate events. Documentary work is custom tailored to your story. Every package is charged per event.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(2rem, 4vw, 3.5rem)">
+      <div class="wrap">
+        <div class="pricing-block reveal">
+          <div class="pricing-head">
+            <span class="mono kicker">Wedding events</span>
+          </div>
+          <div class="package-grid" data-stagger>
+            {weddingPackages.map((p) => (
+              <a class="package-card" href={`/book?type=wedding&package=${encodeURIComponent(p.name)}`} aria-label={`Book ${p.name}, ${p.price}`}>
+                <div class="package-top">
+                  <h3>{p.name}</h3>
+                  <span class="package-price">{p.price}</span>
+                </div>
+                <ul>
+                  {p.items.map((item) => <li>{item}</li>)}
+                </ul>
+                <span class="package-cta mono">Book this package <span class="arrow">&rarr;</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="pricing-block reveal">
+          <div class="pricing-head">
+            <span class="mono kicker">Corporate events</span>
+          </div>
+          <div class="package-grid" data-stagger>
+            {corporatePackages.map((p) => (
+              <a class="package-card" href={`/book?type=corporate&package=${encodeURIComponent(p.name)}`} aria-label={`Book ${p.name}, ${p.price}`}>
+                <div class="package-top">
+                  <h3>{p.name}</h3>
+                  <span class="package-price">{p.price}</span>
+                </div>
+                <ul>
+                  {p.items.map((item) => <li>{item}</li>)}
+                </ul>
+                <span class="package-cta mono">Book this package <span class="arrow">&rarr;</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="pricing-note reveal">
+          <p class="mono">{site.priceNote}</p>
+        </div>
+
+        <div class="pricing-custom reveal">
+          <div>
+            <span class="mono kicker">Documentaries</span>
+            <h3>Custom tailored to your <span class="gold">story.</span></h3>
+            <p>{site.documentaryNote}</p>
+            <p class="mono" style="margin-top:0.9rem;margin-bottom:0">Brand ads and aerial-only jobs are quoted per brief too.</p>
+          </div>
+          <a class="btn" href="/book?type=documentary">Explain your custom needs <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">What changes the price</span>
+            <h2>Six things that <span class="gold glitch-text" data-text="move it." data-alt="change it.,shape it.">move it.</span></h2>
+          </div>
+          <p>Each package adds more gear, more people or faster delivery. Pick the package that fits your day.</p>
+        </div>
+        <div class="factor-grid reveal" data-stagger>
+          {priceFactors.map((f) => (
+            <div class="factor-cell">
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Services</span>
+            <h2>Find the right <span class="gold glitch-text" data-text="service." data-alt="team.,fit.,film.">service.</span></h2>
+          </div>
+          <p>Each service page shows the packages, films and answers for that kind of work.</p>
+        </div>
+        <div class="reveal">
+          {services.map((s, i) => (
+            <a class="service-row" href={`/services/${s.slug}`}>
+              <span class="num">0{i + 1}</span>
+              <h3>{s.name}</h3>
+              <p>{s.description}</p>
+              <span class="price"><strong>View <span aria-hidden="true">&rarr;</span></strong></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section" data-push>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono kicker">Questions</span>
+            <h2>Price <span class="gold glitch-text" data-text="questions." data-alt="answers.,facts.,notes.">questions.</span></h2>
+          </div>
+        </div>
+        <div class="faq reveal">
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band section" data-push style="padding-block: clamp(3rem, 6vw, 5rem)">
+      <div class="wrap">
+        <div>
+          <span class="mono kicker">Have a date in mind?</span>
+          <h2>Let&rsquo;s <span class="gold glitch-text" data-text="shoot it" data-alt="roll it,film it,send it,cut it">shoot it</span><span class="gold">.</span></h2>
+        </div>
+        <a class="btn" href="/book">Start a booking <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
