@@ -89,6 +89,7 @@ const corporatePackages = site.corporatePackages;
           <div class="field full">
             <button class="btn" type="submit">Send brief on WhatsApp <span class="arrow">&rarr;</span></button>
             <p class="form-note">We use these details only to reply about your booking. The brief opens in WhatsApp. Read our <a href="/privacy" style="color:var(--gold)">privacy note</a>.</p>
+            <p class="form-note">Prefer email? Send your brief to <a href={`mailto:${site.bookingEmail}`} style="color:var(--gold)">{site.bookingEmail}</a>.</p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             <noscript>
               <p class="mono">JavaScript is off. Message us directly on <a href={`https://wa.me/${site.whatsapp}`} style="color:var(--gold)">WhatsApp {site.phoneDisplay}</a>.</p>
